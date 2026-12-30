@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenCheck Audit — acme-invoices (sample)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; box-sizing: border-box; }
+  body { background:#111113; color:#e8e8ea; font: 16px/1.6 -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; padding: 48px 24px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:24px; border-bottom:1px solid #2a2a2e; margin-bottom:32px; flex-wrap:wrap; }
+  .brand { font-weight:650; letter-spacing:-0.02em; font-size:15px; color:#98989d; }
+  .brand b { color:#e8e8ea; }
+  h1 { font-size: 28px; letter-spacing:-0.03em; font-weight:700; }
+  .meta { color:#98989d; font-size:14px; margin-top:4px; }
+  .grade { width:76px; height:76px; border-radius:20px; display:grid; place-items:center; font-size:34px; font-weight:800; letter-spacing:-0.02em;
+           background:linear-gradient(145deg,#232326,#1a1a1d); border:1px solid #333338; }
+  .grade.pass { color:#30d158; } .grade.fail { color:#ff453a; }
+  .counts { display:flex; gap:10px; flex-wrap:wrap; margin:24px 0 40px; }
+  .count { background:#1a1a1d; border:1px solid #2a2a2e; border-radius:12px; padding:10px 16px; font-size:14px; }
+  .count b { font-size:18px; display:block; }
+  .finding { background:#1a1a1d; border:1px solid #2a2a2e; border-radius:16px; padding:24px; margin-bottom:16px; }
+  .finding-head { display:flex; align-items:center; gap:12px; margin-bottom:6px; flex-wrap:wrap; }
+  .finding h2 { font-size:17px; font-weight:650; letter-spacing:-0.01em; }
+  .sev { font-size:11px; font-weight:700; letter-spacing:0.06em; padding:3px 9px; border-radius:99px; }
+  .where { font-family: ui-monospace, "SF Mono", monospace; font-size:13px; color:#98989d; margin-bottom:12px; }
+  pre { background:#111113; border:1px solid #2a2a2e; border-radius:10px; padding:12px 14px; font-size:13px; overflow-x:auto; margin-bottom:12px; color:#c8c8cc; }
+  .why { color:#b8b8bd; font-size:14.5px; margin-top:10px; }
+  .fix { margin-top:14px; background:#141416; border:1px dashed #3a3a40; border-radius:12px; padding:14px 16px; }
+  .fix-label { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#30d158; margin-bottom:6px; }
+  .fix p { font-size:14px; color:#c8c8cc; }
+  footer { margin-top:48px; padding-top:24px; border-top:1px solid #2a2a2e; color:#636368; font-size:13px; }
+  .clean { text-align:center; padding:64px 24px; background:#1a1a1d; border:1px solid #2a2a2e; border-radius:16px; color:#30d158; font-size:18px; font-weight:600; }
+</style>
+<meta name="robots" content="noindex"></head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand"><b>GreenCheck</b> · Security Audit</div>
+      <h1>acme-invoices (sample)</h1>
+      <div class="meta">Thu, 13 Aug 2026 17:46:00 GMT · 10 files · 14 automated checks</div>
+    </div>
+    <div class="grade fail">F</div>
+  </header>
+  <div class="counts">
+    <div class="count"><b>4</b>Critical</div>
+    <div class="count"><b>6</b>High</div>
+    <div class="count"><b>3</b>Medium</div>
+    <div class="count"><b>1</b>Low</div>
+    <div class="count"><b>1</b>Info</div>
+  </div>
+  
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff453a1f;color:#ff453a;border:1px solid #ff453a55">CRITICAL</span><h2>Supabase service-role key reachable from browser code</h2></div>
+      <p class="where">app/dashboard/page.tsx:10</p>
+      <pre>process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY!</pre>
+      <p>A service/secret key is exposed with the NEXT_PUBLIC_ prefix, which bundles it into browser JavaScript.</p>
+      <p class="why"><strong>Why it matters.</strong> The service-role key bypasses all Row Level Security. If it is referenced in a client component or exposed via a NEXT_PUBLIC_ variable, every visitor can read and write your entire database.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>In app/dashboard/page.tsx line 10, an environment variable containing a service key uses the NEXT_PUBLIC_ prefix. Rename it to remove NEXT_PUBLIC_ so it is server-only, move any code using it into a server component, API route, or server action, and rotate the key in the Supabase dashboard.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff453a1f;color:#ff453a;border:1px solid #ff453a55">CRITICAL</span><h2>Supabase service-role key reachable from browser code</h2></div>
+      <p class="where">app/dashboard/page.tsx:10</p>
+      <pre>process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY!</pre>
+      <p>This file is a client component ("use client") and references the Supabase service-role key.</p>
+      <p class="why"><strong>Why it matters.</strong> The service-role key bypasses all Row Level Security. If it is referenced in a client component or exposed via a NEXT_PUBLIC_ variable, every visitor can read and write your entire database.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>app/dashboard/page.tsx is a client component but references SUPABASE_SERVICE_ROLE at line 10. Move this database logic into a server action or API route handler, use the anon key plus Row Level Security for client-side access, and rotate the service-role key.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff453a1f;color:#ff453a;border:1px solid #ff453a55">CRITICAL</span><h2>Hardcoded secret keys in source code</h2></div>
+      <p class="where">lib/db.ts:4</p>
+      <pre>const stripeKey = "sk_live_[hidden in this demo]"; // planted: hardcoded-secrets</pre>
+      <p>Stripe live secret key found directly in source code.</p>
+      <p class="why"><strong>Why it matters.</strong> Secret keys committed to source code are readable by anyone with repo access — and if any part of the file ships to the browser, by anyone on the internet. Keys must live in environment variables on the server only.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>In lib/db.ts line 4 there is a hardcoded Stripe live secret key. Move it to an environment variable (e.g. in .env.local, which must be gitignored), reference it via process.env on the server side only, and rotate the exposed key immediately since it must be considered compromised.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff453a1f;color:#ff453a;border:1px solid #ff453a55">CRITICAL</span><h2>SQL built with string interpolation (SQL injection)</h2></div>
+      <p class="where">lib/db.ts:10</p>
+      <pre>return pool.query(`SELECT * FROM leads WHERE id = '${id}'`);</pre>
+      <p>A SQL query is constructed with template-literal interpolation of variables.</p>
+      <p class="why"><strong>Why it matters.</strong> Building SQL by interpolating variables lets attackers rewrite your query. Always use parameterized queries.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>In lib/db.ts line 10, a SQL query interpolates variables directly into the query string. Rewrite it as a parameterized query (e.g. query("... WHERE id = $1", [id])) so user input can never alter the SQL structure.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff9f0a1f;color:#ff9f0a;border:1px solid #ff9f0a55">HIGH</span><h2>Environment file not protected by .gitignore</h2></div>
+      <p class="where">.env.local:1</p>
+      <pre>(env file present, .gitignore does not exclude .env files)</pre>
+      <p>.env.local exists but .gitignore has no .env exclusion rule, so secrets may be committed to version control.</p>
+      <p class="why"><strong>Why it matters.</strong> If .env files are committed to git, every secret in them is in the repository history permanently — visible to collaborators, CI systems, and anyone who ever gets a copy of the repo.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>Add ".env*" (and "!.env.example") to .gitignore. If .env.local was ever committed, purge it from git history (git filter-repo) and rotate every key it contains.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff9f0a1f;color:#ff9f0a;border:1px solid #ff9f0a55">HIGH</span><h2>eval / dynamic code execution</h2></div>
+      <p class="where">app/api/debug/route.ts:6</p>
+      <pre>const result = eval("1 + 1");</pre>
+      <p>Dynamic code execution detected.</p>
+      <p class="why"><strong>Why it matters.</strong> eval and new Function execute arbitrary strings as code. Combined with any user input, this is remote code execution.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>In app/api/debug/route.ts line 6, code is executed from a string (eval/new Function/shell interpolation). Replace it with a safe alternative: JSON.parse for data, a lookup table for dynamic behavior, or execFile with an argument array for shell commands. Never pass user input into code execution.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff9f0a1f;color:#ff9f0a;border:1px solid #ff9f0a55">HIGH</span><h2>API route writes to the database without any auth check</h2></div>
+      <p class="where">app/api/leads/route.ts:10</p>
+      <pre>const { data, error } = await supabase.from("leads").insert(body);</pre>
+      <p>This route performs database writes but contains no recognizable authentication or session check.</p>
+      <p class="why"><strong>Why it matters.</strong> An API route that inserts, updates, or deletes data without verifying who is calling can be invoked by anyone with curl. This is the single most common vulnerability in AI-generated apps.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>The API route app/api/leads/route.ts performs database mutations without authenticating the caller. Add a session check at the top of the handler (e.g. const { data: { user } } = await supabase.auth.getUser(); if (!user) return new Response("Unauthorized", { status: 401 });) and scope every query to the authenticated user's id.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff9f0a1f;color:#ff9f0a;border:1px solid #ff9f0a55">HIGH</span><h2>Stripe webhook without signature verification</h2></div>
+      <p class="where">app/api/stripe/webhook/route.ts:1</p>
+      <pre>// FIXTURE: intentionally vulnerable test file.
+import Stripe from "stripe";</pre>
+      <p>This Stripe webhook handler never calls stripe.webhooks.constructEvent to verify the request signature.</p>
+      <p class="why"><strong>Why it matters.</strong> A webhook endpoint that doesn't verify Stripe's signature can be called by anyone — attackers can fake 'payment succeeded' events and get your product for free.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>The webhook route app/api/stripe/webhook/route.ts does not verify Stripe signatures. Read the raw request body, then call stripe.webhooks.constructEvent(rawBody, request.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET) inside a try/catch, and reject the request with a 400 if verification fails.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff9f0a1f;color:#ff9f0a;border:1px solid #ff9f0a55">HIGH</span><h2>dangerouslySetInnerHTML with dynamic content (XSS)</h2></div>
+      <p class="where">app/components/Preview.tsx:4</p>
+      <pre>return &lt;div dangerouslySetInnerHTML={{ __html: html }} /&gt;;</pre>
+      <p>Raw HTML is injected from a variable rather than a constant string.</p>
+      <p class="why"><strong>Why it matters.</strong> Injecting non-constant strings as raw HTML lets an attacker who controls that string run JavaScript in your users' browsers — stealing sessions, tokens, and data.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>In app/components/Preview.tsx line 4, dangerouslySetInnerHTML injects a dynamic value. Sanitize it first with a library like DOMPurify (isomorphic-dompurify for Next.js), or render the content as plain text/JSX instead of raw HTML.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ff9f0a1f;color:#ff9f0a;border:1px solid #ff9f0a55">HIGH</span><h2>Database tables created without Row Level Security</h2></div>
+      <p class="where">supabase/migrations/001_init.sql:2</p>
+      <pre>create table leads (</pre>
+      <p>Table "leads" is created but Row Level Security is never enabled for it in any SQL file.</p>
+      <p class="why"><strong>Why it matters.</strong> In Supabase, any table without RLS enabled is fully readable and writable by anyone holding your public anon key — which is embedded in your site's JavaScript by design.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>Table "leads" (created in supabase/migrations/001_init.sql) has no Row Level Security. Run: ALTER TABLE public.leads ENABLE ROW LEVEL SECURITY; then add explicit policies for select/insert/update/delete scoped to auth.uid(). Without RLS, the anon key grants full public access to this table.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ffd60a1f;color:#ffd60a;border:1px solid #ffd60a55">MEDIUM</span><h2>Debug/test/admin endpoint without auth</h2></div>
+      <p class="where">app/api/debug/route.ts:1</p>
+      <pre>// FIXTURE: intentionally vulnerable test file.
+import { NextResponse } from "next/server";</pre>
+      <p>An endpoint whose path suggests debug/admin functionality has no auth check.</p>
+      <p class="why"><strong>Why it matters.</strong> Leftover debug and admin endpoints are a favorite target — they often expose internal data or dangerous operations.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>The route app/api/debug/route.ts looks like a debug or admin endpoint and has no authentication. Delete it if it's a leftover, or gate it behind a server-side session check that verifies an admin role before executing.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ffd60a1f;color:#ffd60a;border:1px solid #ffd60a55">MEDIUM</span><h2>CORS wide open on API routes</h2></div>
+      <p class="where">app/api/leads/route.ts:14</p>
+      <pre>{ headers: { "Access-Control-Allow-Origin": "*" } }</pre>
+      <p>This endpoint allows cross-origin requests from any website.</p>
+      <p class="why"><strong>Why it matters.</strong> Access-Control-Allow-Origin: * lets any website on the internet call your API from its visitors' browsers.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>In app/api/leads/route.ts line 14, CORS is set to "*". Restrict Access-Control-Allow-Origin to your own domain(s), or remove the header entirely if no third-party site needs browser access to this API.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#ffd60a1f;color:#ffd60a;border:1px solid #ffd60a55">MEDIUM</span><h2>Auth enforced only in the browser</h2></div>
+      <p class="where">app/dashboard/page.tsx:17</p>
+      <pre>useEffect(() =&gt; {</pre>
+      <p>This page redirects unauthenticated users client-side, and the project has no middleware.ts enforcing auth on the server.</p>
+      <p class="why"><strong>Why it matters.</strong> Redirecting unauthenticated users inside useEffect protects nothing — the page's data and API calls still run for anyone who disables the redirect. Auth must be enforced on the server.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>app/dashboard/page.tsx protects a page only via a client-side redirect in useEffect. Add server-side protection: create middleware.ts that checks the session for protected paths, or verify the session in the server component/layout before rendering, returning redirect() from next/navigation on the server.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#64d2ff1f;color:#64d2ff;border:1px solid #64d2ff55">LOW</span><h2>No security headers configured</h2></div>
+      <p class="where">next.config.ts:1</p>
+      <pre>// FIXTURE: intentionally vulnerable test file.
+// planted: missing-security-headers</pre>
+      <p>next.config defines no custom security headers.</p>
+      <p class="why"><strong>Why it matters.</strong> Headers like X-Frame-Options, X-Content-Type-Options, and a Content-Security-Policy harden the app against clickjacking, MIME confusion, and XSS amplification.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>Add an async headers() function to next.config.ts returning security headers for all routes: X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and a Content-Security-Policy appropriate to the app's asset sources.</p>
+      </div>
+    </section>
+
+    <section class="finding">
+      <div class="finding-head"><span class="sev" style="background:#98989d1f;color:#98989d;border:1px solid #98989d55">INFO</span><h2>No rate limiting on API routes</h2></div>
+      <p class="where">(project)</p>
+      
+      <p>No rate-limiting library or pattern detected anywhere in the project.</p>
+      <p class="why"><strong>Why it matters.</strong> Without rate limiting, auth endpoints can be brute-forced and expensive endpoints (AI calls, emails) can be abused to run up your bills.</p>
+      <div class="fix">
+        <div class="fix-label">Fix — paste into Claude or Cursor</div>
+        <p>Add rate limiting to API routes, prioritizing auth endpoints and any route that triggers paid operations (LLM calls, email sends). A simple approach for Next.js on Vercel: @upstash/ratelimit with Redis, applied in middleware.ts or at the top of each route handler, keyed by IP or user id.</p>
+      </div>
+    </section>
+  <footer>Generated by the GreenCheck audit engine. Automated checks cover common vulnerability classes in Next.js + Supabase applications; they are not a guarantee against all vulnerabilities.</footer>
+</div>
+</body>
+</html>

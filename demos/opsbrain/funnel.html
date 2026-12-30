@@ -1,0 +1,886 @@
+<!doctype html><html lang="en" class="__variable_81aec9" data-theme="mono" style="--conductor-w: 0px;"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpsBrain</title><meta name="description" content="Personal operating system and AI agent command center for business owners"><style>*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+*, ::before, ::after { box-sizing: border-box; border-width: 0px; border-style: solid; border-color: rgb(229, 231, 235); }
+::before, ::after { --tw-content: ''; }
+html, :host { line-height: 1.5; text-size-adjust: 100%; tab-size: 4; font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; }
+body { margin: 0px; line-height: inherit; }
+hr { height: 0px; color: inherit; border-top-width: 1px; }
+abbr:where([title]) { text-decoration: underline dotted; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+code, kbd, samp, pre { font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-feature-settings: normal; font-variation-settings: normal; font-size: 1em; }
+small { font-size: 80%; }
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+sub { bottom: -0.25em; }
+sup { top: -0.5em; }
+table { text-indent: 0px; border-color: inherit; border-collapse: collapse; }
+button, input, optgroup, select, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0px; padding: 0px; }
+button, select { text-transform: none; }
+button, input:where([type="button"]), input:where([type="reset"]), input:where([type="submit"]) { appearance: button; background-color: transparent; background-image: none; }
+progress { vertical-align: baseline; }
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+[type="search"] { appearance: textfield; outline-offset: -2px; }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+summary { display: list-item; }
+blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0px; }
+fieldset { margin: 0px; padding: 0px; }
+legend { padding: 0px; }
+ol, ul, menu { list-style: none; margin: 0px; padding: 0px; }
+dialog { padding: 0px; }
+textarea { resize: vertical; }
+input::placeholder, textarea::placeholder { opacity: 1; color: rgb(156, 163, 175); }
+button, [role="button"] { cursor: pointer; }
+:disabled { cursor: default; }
+img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+[hidden]:where(:not([hidden="until-found"])) { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; }
+.pointer-events-none { pointer-events: none; }
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+.collapse { visibility: collapse; }
+.static { position: static; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+.inset-0 { inset: 0px; }
+.inset-x-0 { left: 0px; right: 0px; }
+.inset-y-0 { top: 0px; bottom: 0px; }
+.-left-1 { left: -0.25rem; }
+.-left-3 { left: -0.75rem; }
+.-right-1 { right: -0.25rem; }
+.-top-1 { top: -0.25rem; }
+.-top-\[3px\] { top: -3px; }
+.bottom-3 { bottom: 0.75rem; }
+.bottom-5 { bottom: 1.25rem; }
+.left-0 { left: 0px; }
+.left-1\/2 { left: 50%; }
+.left-2 { left: 0.5rem; }
+.left-3 { left: 0.75rem; }
+.left-5 { left: 1.25rem; }
+.right-0 { right: 0px; }
+.right-1 { right: 0.25rem; }
+.right-2 { right: 0.5rem; }
+.right-3 { right: 0.75rem; }
+.right-5 { right: 1.25rem; }
+.top-0 { top: 0px; }
+.top-1 { top: 0.25rem; }
+.top-1\.5 { top: 0.375rem; }
+.top-1\/2 { top: 50%; }
+.top-11 { top: 2.75rem; }
+.top-16 { top: 4rem; }
+.top-2 { top: 0.5rem; }
+.top-2\.5 { top: 0.625rem; }
+.top-3 { top: 0.75rem; }
+.top-5 { top: 1.25rem; }
+.top-9 { top: 2.25rem; }
+.top-\[46px\] { top: 46px; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+.z-\[140\] { z-index: 140; }
+.z-\[2\] { z-index: 2; }
+.z-\[5\] { z-index: 5; }
+.z-\[6\] { z-index: 6; }
+.mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+.mx-36 { margin-left: 9rem; margin-right: 9rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+.my-2\.5 { margin-top: 0.625rem; margin-bottom: 0.625rem; }
+.-mr-1 { margin-right: -0.25rem; }
+.-mt-1 { margin-top: -0.25rem; }
+.-mt-3 { margin-top: -0.75rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-5 { margin-bottom: 1.25rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-7 { margin-bottom: 1.75rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-9 { margin-bottom: 2.25rem; }
+.mb-\[18px\] { margin-bottom: 18px; }
+.mb-\[22px\] { margin-bottom: 22px; }
+.mb-\[6vh\] { margin-bottom: 6vh; }
+.mb-\[7px\] { margin-bottom: 7px; }
+.ml-\[232px\] { margin-left: 232px; }
+.ml-auto { margin-left: auto; }
+.mr-1 { margin-right: 0.25rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-10 { margin-top: 2.5rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+.mt-\[3px\] { margin-top: 3px; }
+.mt-\[5vh\] { margin-top: 5vh; }
+.mt-\[9px\] { margin-top: 9px; }
+.mt-auto { margin-top: auto; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline { display: inline; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.table { display: table; }
+.grid { display: grid; }
+.hidden { display: none; }
+.h-1 { height: 0.25rem; }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-16 { height: 4rem; }
+.h-2 { height: 0.5rem; }
+.h-2\.5 { height: 0.625rem; }
+.h-28 { height: 7rem; }
+.h-3 { height: 0.75rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-32 { height: 8rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-6 { height: 1.5rem; }
+.h-7 { height: 1.75rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-\[150px\] { height: 150px; }
+.h-\[15px\] { height: 15px; }
+.h-\[170px\] { height: 170px; }
+.h-\[18px\] { height: 18px; }
+.h-\[27\%\] { height: 27%; }
+.h-\[30px\] { height: 30px; }
+.h-\[52px\] { height: 52px; }
+.h-\[54vh\] { height: 54vh; }
+.h-\[5px\] { height: 5px; }
+.h-\[680px\] { height: 680px; }
+.h-full { height: 100%; }
+.h-px { height: 1px; }
+.max-h-24 { max-height: 6rem; }
+.max-h-56 { max-height: 14rem; }
+.max-h-60 { max-height: 15rem; }
+.max-h-72 { max-height: 18rem; }
+.max-h-80 { max-height: 20rem; }
+.max-h-\[560px\] { max-height: 560px; }
+.max-h-\[82vh\] { max-height: 82vh; }
+.max-h-\[calc\(100\%-56px\)\] { max-height: calc(100% - 56px); }
+.max-h-\[calc\(100\%-58px\)\] { max-height: calc(100% - 58px); }
+.min-h-0 { min-height: 0px; }
+.min-h-48 { min-height: 12rem; }
+.min-h-\[112px\] { min-height: 112px; }
+.min-h-\[220px\] { min-height: 220px; }
+.min-h-\[260px\] { min-height: 260px; }
+.min-h-\[380px\] { min-height: 380px; }
+.min-h-\[480px\] { min-height: 480px; }
+.min-h-screen { min-height: 100vh; }
+.w-1 { width: 0.25rem; }
+.w-1\.5 { width: 0.375rem; }
+.w-10 { width: 2.5rem; }
+.w-11 { width: 2.75rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-2 { width: 0.5rem; }
+.w-2\.5 { width: 0.625rem; }
+.w-24 { width: 6rem; }
+.w-3 { width: 0.75rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-4 { width: 1rem; }
+.w-40 { width: 10rem; }
+.w-44 { width: 11rem; }
+.w-5 { width: 1.25rem; }
+.w-56 { width: 14rem; }
+.w-6 { width: 1.5rem; }
+.w-7 { width: 1.75rem; }
+.w-72 { width: 18rem; }
+.w-8 { width: 2rem; }
+.w-80 { width: 20rem; }
+.w-9 { width: 2.25rem; }
+.w-\[15px\] { width: 15px; }
+.w-\[18px\] { width: 18px; }
+.w-\[224px\] { width: 224px; }
+.w-\[232px\] { width: 232px; }
+.w-\[27\%\] { width: 27%; }
+.w-\[300px\] { width: 300px; }
+.w-\[30px\] { width: 30px; }
+.w-\[340px\] { width: 340px; }
+.w-\[3px\] { width: 3px; }
+.w-\[560px\] { width: 560px; }
+.w-\[5px\] { width: 5px; }
+.w-auto { width: auto; }
+.w-full { width: 100%; }
+.w-max { width: max-content; }
+.w-px { width: 1px; }
+.min-w-0 { min-width: 0px; }
+.min-w-3\.5 { min-width: 0.875rem; }
+.min-w-5 { min-width: 1.25rem; }
+.min-w-\[58px\] { min-width: 58px; }
+.min-w-\[720px\] { min-width: 720px; }
+.max-w-0 { max-width: 0px; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-\[120px\] { max-width: 120px; }
+.max-w-\[1280px\] { max-width: 1280px; }
+.max-w-\[150px\] { max-width: 150px; }
+.max-w-\[220px\] { max-width: 220px; }
+.max-w-\[260px\] { max-width: 260px; }
+.max-w-\[28px\] { max-width: 28px; }
+.max-w-\[300px\] { max-width: 300px; }
+.max-w-\[500px\] { max-width: 500px; }
+.max-w-\[540px\] { max-width: 540px; }
+.max-w-\[720px\] { max-width: 720px; }
+.max-w-\[85\%\] { max-width: 85%; }
+.max-w-\[88\%\] { max-width: 88%; }
+.max-w-\[92\%\] { max-width: 92%; }
+.max-w-\[92vw\] { max-width: 92vw; }
+.max-w-\[calc\(100vw-48px\)\] { max-width: calc(-48px + 100vw); }
+.max-w-sm { max-width: 24rem; }
+.flex-1 { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
+.border-collapse { border-collapse: collapse; }
+.-translate-x-1\/2 { --tw-translate-x: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.translate-x-0 { --tw-translate-x: 0px; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.translate-x-full { --tw-translate-x: 100%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.translate-y-3 { --tw-translate-y: 0.75rem; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.rotate-90 { --tw-rotate: 90deg; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+@keyframes pulse { 
+  50% { opacity: 0.5; }
+}
+.animate-pulse { animation: 2s cubic-bezier(0.4, 0, 0.6, 1) 0s infinite normal none running pulse; }
+@keyframes spin { 
+  100% { transform: rotate(360deg); }
+}
+.animate-spin { animation: 1s linear 0s infinite normal none running spin; }
+.cursor-col-resize { cursor: col-resize; }
+.cursor-default { cursor: default; }
+.cursor-grab { cursor: grab; }
+.cursor-help { cursor: help; }
+.cursor-pointer { cursor: pointer; }
+.resize-none { resize: none; }
+.resize-y { resize: vertical; }
+.resize { resize: both; }
+.list-decimal { list-style-type: decimal; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0px, 1fr)); }
+.grid-cols-\[1\.05fr_0\.95fr\] { grid-template-columns: 1.05fr 0.95fr; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.place-items-end { place-items: end; }
+.place-items-center { place-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-center { align-items: center; }
+.items-baseline { align-items: baseline; }
+.items-stretch { align-items: stretch; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.gap-0 { gap: 0px; }
+.gap-0\.5 { gap: 0.125rem; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-12 { gap: 3rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.gap-\[11px\] { gap: 11px; }
+.gap-\[22px\] { gap: 22px; }
+.gap-\[26px\] { gap: 26px; }
+.gap-\[7px\] { gap: 7px; }
+.gap-\[9px\] { gap: 9px; }
+.gap-px { gap: 1px; }
+.gap-x-2 { column-gap: 0.5rem; }
+.gap-x-3 { column-gap: 0.75rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-x-7 { column-gap: 1.75rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.gap-y-1\.5 { row-gap: 0.375rem; }
+.gap-y-3 { row-gap: 0.75rem; }
+.-space-x-1 > :not([hidden]) ~ :not([hidden]) { --tw-space-x-reverse: 0; margin-right: calc(-0.25rem * var(--tw-space-x-reverse)); margin-left: calc(-0.25rem * calc(1 - var(--tw-space-x-reverse))); }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.25rem * var(--tw-space-y-reverse)); }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.375rem * var(--tw-space-y-reverse)); }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)); }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.75rem * var(--tw-space-y-reverse)); }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.5rem * var(--tw-space-y-reverse)); }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(2rem * var(--tw-space-y-reverse)); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse: 0; border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width: calc(1px * var(--tw-divide-y-reverse)); }
+.divide-os-border > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
+.self-end { align-self: flex-end; }
+.self-stretch { align-self: stretch; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.overflow-y-hidden { overflow-y: hidden; }
+.overscroll-x-contain { overscroll-behavior-x: contain; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.whitespace-nowrap { white-space: nowrap; }
+.whitespace-pre-wrap { white-space: pre-wrap; }
+.break-words { overflow-wrap: break-word; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-\[2px\] { border-radius: 2px; }
+.rounded-\[3px\] { border-radius: 3px; }
+.rounded-\[4px\] { border-radius: 4px; }
+.rounded-\[5px\] { border-radius: 5px; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-lg-t { border-radius: 0px; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-md-t { border-radius: 0px; }
+.rounded-sm { border-radius: 0.125rem; }
+.rounded-sm-t { border-radius: 0px; }
+.rounded-xl { border-radius: 0.75rem; }
+.border { border-width: 1px; }
+.border-0 { border-width: 0px; }
+.border-b { border-bottom-width: 1px; }
+.border-b-2 { border-bottom-width: 2px; }
+.border-l { border-left-width: 1px; }
+.border-l-2 { border-left-width: 2px; }
+.border-l-\[3px\] { border-left-width: 3px; }
+.border-r { border-right-width: 1px; }
+.border-t { border-top-width: 1px; }
+.border-t-2 { border-top-width: 2px; }
+.border-dashed { border-style: dashed; }
+.border-\[\#ef4444\] { --tw-border-opacity: 1; border-color: rgb(239 68 68 / var(--tw-border-opacity, 1)); }
+.border-\[color-mix\(in_oklab\,var\(--err\)_35\%\,transparent\)\] { border-color: color-mix(in oklab,var(--err) 35%,transparent); }
+.border-\[color-mix\(in_oklab\,var\(--ok\)_35\%\,transparent\)\] { border-color: color-mix(in oklab,var(--ok) 35%,transparent); }
+.border-\[color-mix\(in_oklab\,var\(--warn\)_35\%\,transparent\)\] { border-color: color-mix(in oklab,var(--warn) 35%,transparent); }
+.border-\[var\(--accent-line\)\] { border-color: var(--accent-line); }
+.border-\[var\(--line\)\] { border-color: var(--line); }
+.border-os-accent { border-color: var(--accent); }
+.border-os-border { border-color: var(--border); }
+.border-os-border-bright { border-color: var(--border-strong); }
+.border-os-border-strong { border-color: var(--border-strong); }
+.border-os-dim { border-color: var(--text-3); }
+.border-os-err { border-color: var(--err); }
+.border-os-text { border-color: var(--text); }
+.border-transparent { border-color: transparent; }
+.bg-\[\#ef4444\] { --tw-bg-opacity: 1; background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1)); }
+.bg-\[color-mix\(in_oklab\,var\(--err\)_9\%\,transparent\)\] { background-color: color-mix(in oklab,var(--err) 9%,transparent); }
+.bg-\[color-mix\(in_oklab\,var\(--ok\)_9\%\,transparent\)\] { background-color: color-mix(in oklab,var(--ok) 9%,transparent); }
+.bg-\[color-mix\(in_oklab\,var\(--warn\)_9\%\,transparent\)\] { background-color: color-mix(in oklab,var(--warn) 9%,transparent); }
+.bg-\[var\(--accent-soft\)\] { background-color: var(--accent-soft); }
+.bg-\[var\(--ok\)\] { background-color: var(--ok); }
+.bg-\[var\(--surface-1\,transparent\)\] { background-color: var(--surface-1,transparent); }
+.bg-\[var\(--surface-2\)\] { background-color: var(--surface-2); }
+.bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-os-accent { background-color: var(--accent); }
+.bg-os-bg { background-color: var(--bg); }
+.bg-os-bg2 { background-color: var(--bg-2); }
+.bg-os-border { background-color: var(--border); }
+.bg-os-border-bright { background-color: var(--border-strong); }
+.bg-os-border-strong { background-color: var(--border-strong); }
+.bg-os-dim { background-color: var(--text-3); }
+.bg-os-err { background-color: var(--err); }
+.bg-os-muted { background-color: var(--text-2); }
+.bg-os-ok { background-color: var(--ok); }
+.bg-os-raised { background-color: var(--surface-2); }
+.bg-os-surface { background-color: var(--surface); }
+.bg-os-surface2 { background-color: var(--surface-2); }
+.bg-os-text { background-color: var(--text); }
+.bg-os-warn { background-color: var(--warn); }
+.bg-transparent { background-color: transparent; }
+.p-0\.5 { padding: 0.125rem; }
+.p-1 { padding: 0.25rem; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-7 { padding: 1.75rem; }
+.px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+.px-\[11px\] { padding-left: 11px; padding-right: 11px; }
+.px-\[15px\] { padding-left: 15px; padding-right: 15px; }
+.px-\[17px\] { padding-left: 17px; padding-right: 17px; }
+.px-\[18px\] { padding-left: 18px; padding-right: 18px; }
+.px-\[7px\] { padding-left: 7px; padding-right: 7px; }
+.px-\[9px\] { padding-left: 9px; padding-right: 9px; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.py-\[11px\] { padding-top: 11px; padding-bottom: 11px; }
+.py-\[15px\] { padding-top: 15px; padding-bottom: 15px; }
+.py-\[3px\] { padding-top: 3px; padding-bottom: 3px; }
+.py-\[7px\] { padding-top: 7px; padding-bottom: 7px; }
+.py-\[9px\] { padding-top: 9px; padding-bottom: 9px; }
+.py-px { padding-top: 1px; padding-bottom: 1px; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-1\.5 { padding-bottom: 0.375rem; }
+.pb-16 { padding-bottom: 4rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-\[18px\] { padding-bottom: 18px; }
+.pb-\[6\%\] { padding-bottom: 6%; }
+.pl-0\.5 { padding-left: 0.125rem; }
+.pl-2 { padding-left: 0.5rem; }
+.pl-3 { padding-left: 0.75rem; }
+.pl-3\.5 { padding-left: 0.875rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-\[90px\] { padding-left: 90px; }
+.pr-1 { padding-right: 0.25rem; }
+.pr-1\.5 { padding-right: 0.375rem; }
+.pr-12 { padding-right: 3rem; }
+.pr-2 { padding-right: 0.5rem; }
+.pr-9 { padding-right: 2.25rem; }
+.pr-\[26px\] { padding-right: 26px; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-3\.5 { padding-top: 0.875rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-5 { padding-top: 1.25rem; }
+.pt-6 { padding-top: 1.5rem; }
+.pt-7 { padding-top: 1.75rem; }
+.pt-\[14vh\] { padding-top: 14vh; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.align-middle { vertical-align: middle; }
+.font-mono { font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+.font-sans { font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-\[10\.5px\] { font-size: 10.5px; }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[12\.5px\] { font-size: 12.5px; }
+.text-\[12px\] { font-size: 12px; }
+.text-\[13\.5px\] { font-size: 13.5px; }
+.text-\[13px\] { font-size: 13px; }
+.text-\[14\.5px\] { font-size: 14.5px; }
+.text-\[14px\] { font-size: 14px; }
+.text-\[15px\] { font-size: 15px; }
+.text-\[16px\] { font-size: 16px; }
+.text-\[18px\] { font-size: 18px; }
+.text-\[22px\] { font-size: 22px; }
+.text-\[25px\] { font-size: 25px; }
+.text-\[26px\] { font-size: 26px; }
+.text-\[28px\] { font-size: 28px; }
+.text-\[8\.5px\] { font-size: 8.5px; }
+.text-\[8px\] { font-size: 8px; }
+.text-\[9\.5px\] { font-size: 9.5px; }
+.text-\[9px\] { font-size: 9px; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 500; }
+.font-normal { font-weight: 400; }
+.font-semibold { font-weight: 600; }
+.uppercase { text-transform: uppercase; }
+.capitalize { text-transform: capitalize; }
+.normal-case { text-transform: none; }
+.leading-\[1\.1\] { line-height: 1.1; }
+.leading-none { line-height: 1; }
+.leading-normal { line-height: 1.5; }
+.leading-relaxed { line-height: 1.625; }
+.leading-snug { line-height: 1.375; }
+.leading-tight { line-height: 1.25; }
+.tracking-\[-0\.02em\] { letter-spacing: -0.02em; }
+.tracking-\[0\.04em\] { letter-spacing: 0.04em; }
+.tracking-\[0\.06em\] { letter-spacing: 0.06em; }
+.tracking-\[0\.08em\] { letter-spacing: 0.08em; }
+.tracking-\[0\.12em\] { letter-spacing: 0.12em; }
+.tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+.tracking-\[0\.15em\] { letter-spacing: 0.15em; }
+.tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+.tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+.tracking-\[0\.1em\] { letter-spacing: 0.1em; }
+.tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+.tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+.tracking-\[0\.25em\] { letter-spacing: 0.25em; }
+.tracking-\[0\.26em\] { letter-spacing: 0.26em; }
+.tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+.tracking-\[0\.32em\] { letter-spacing: 0.32em; }
+.tracking-\[0\.3em\] { letter-spacing: 0.3em; }
+.tracking-normal { letter-spacing: 0em; }
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+.text-\[\#7d8cbd\] { --tw-text-opacity: 1; color: rgb(125 140 189 / var(--tw-text-opacity, 1)); }
+.text-\[\#c7d2f2\] { --tw-text-opacity: 1; color: rgb(199 210 242 / var(--tw-text-opacity, 1)); }
+.text-\[\#e8ecf9\] { --tw-text-opacity: 1; color: rgb(232 236 249 / var(--tw-text-opacity, 1)); }
+.text-\[var\(--danger\,\#f87171\)\] { color: var(--danger,#f87171); }
+.text-\[var\(--text-1\)\] { color: var(--text-1); }
+.text-\[var\(--text-2\)\] { color: var(--text-2); }
+.text-\[var\(--text-3\)\] { color: var(--text-3); }
+.text-black { --tw-text-opacity: 1; color: rgb(0 0 0 / var(--tw-text-opacity, 1)); }
+.text-os-accent { color: var(--accent); }
+.text-os-bg { color: var(--bg); }
+.text-os-border-strong { color: var(--border-strong); }
+.text-os-dim { color: var(--text-3); }
+.text-os-err { color: var(--err); }
+.text-os-ink { color: var(--accent-ink); }
+.text-os-muted { color: var(--text-2); }
+.text-os-ok { color: var(--ok); }
+.text-os-text { color: var(--text); }
+.text-os-warn { color: var(--warn); }
+.line-through { text-decoration-line: line-through; }
+.decoration-os-dim { text-decoration-color: var(--text-3); }
+.opacity-0 { opacity: 0; }
+.opacity-100 { opacity: 1; }
+.opacity-20 { opacity: 0.2; }
+.opacity-30 { opacity: 0.3; }
+.opacity-40 { opacity: 0.4; }
+.opacity-45 { opacity: 0.45; }
+.opacity-50 { opacity: 0.5; }
+.opacity-60 { opacity: 0.6; }
+.opacity-85 { opacity: 0.85; }
+.opacity-\[0\.62\] { opacity: 0.62; }
+.shadow-\[0_24px_80px_-16px_rgba\(0\,0\,0\,0\.5\)\] { --tw-shadow: 0 24px 80px -16px rgba(0,0,0,0.5); --tw-shadow-colored: 0 24px 80px -16px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+.shadow-lg { --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+.shadow-sm { --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+.shadow-\[var\(--glow\)\] { --tw-shadow-color: var(--glow); --tw-shadow: var(--tw-shadow-colored); }
+.outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+.ring { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.drop-shadow { --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06)); filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
+.filter { filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
+.backdrop-blur { --tw-backdrop-blur: blur(8px); backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); }
+.backdrop-blur-sm { --tw-backdrop-blur: blur(4px); backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-\[box-shadow\] { transition-property: box-shadow; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-\[opacity\,filter\] { transition-property: opacity, filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.duration-150 { transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.duration-300 { transition-duration: 300ms; }
+.duration-\[420ms\] { transition-duration: 420ms; }
+.ease-in-out { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+.\[text-wrap\:pretty\] { text-wrap: pretty; }
+.\[writing-mode\:vertical-rl\] { writing-mode: vertical-rl; }
+:root { --ease: cubic-bezier(0.32, 0.72, 0, 1); }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #050807; --bg-2: #070b09; --surface: #0a0f0c; --surface-2: #0f1511; --surface-3: #141c17; --border: #18211b; --border-strong: #243029; --text: #e4efe6; --text-2: #8fa295; --text-3: #54665b; --accent: #3df08c; --accent-2: #35d97e; --accent-ink: #03140a; --accent-soft: rgba(61, 240, 140, 0.08); --accent-line: rgba(61, 240, 140, 0.25); --ok: #3df08c; --warn: #ffc53d; --err: #ff6259; --glow: 0 0 24px rgba(61, 240, 140, 0.18); --grid: rgba(228, 239, 230, 0.018); --brain-1: #8b7cff; --brain-2: #5ec9f8; --brain-3: #4ade96; --funnel-hot: #5ec9f8; --funnel-warm: #3f7fd9; --funnel-cold: #2e527e; --funnel-s0: #5ec9f8; --funnel-s1: #8b7cff; --funnel-s2: #e3d872; --funnel-s3: #2dd4bf; --funnel-s4: #3df08c; --funnel-s5: #f096c8; --funnel-s6: #f0a05a; --kg-tool: var(--brain-2); }
+:root[data-theme="light"] { color-scheme: light; --bg: #ece3d2; --bg-2: #f1ead9; --surface: #f6f0e4; --surface-2: #efe7d6; --surface-3: #e7decb; --border: #ddd3bf; --border-strong: #c9bda4; --text: #2b2722; --text-2: #6f675a; --text-3: #9a9082; --accent: #c96442; --accent-2: #a84e30; --accent-ink: #fdf7ee; --accent-soft: rgba(201, 100, 66, 0.12); --accent-line: rgba(201, 100, 66, 0.32); --ok: #0b8a52; --warn: #b7791f; --err: #c0392b; --glow: 0 1px 3px rgba(43, 39, 34, 0.14); --grid: rgba(43, 39, 34, 0.04); --brain-1: #7a5cf0; --brain-2: #2b8fd8; --brain-3: #c96442; --funnel-hot: #1d8fd6; --funnel-warm: #2f5fa8; --funnel-cold: #6b83a3; --funnel-s0: #1d8fd6; --funnel-s1: #7a5cf0; --funnel-s2: #a98f1c; --funnel-s3: #0f9c8a; --funnel-s4: #0b8a52; --funnel-s5: #c04a8a; --funnel-s6: #b5651d; --kg-tool: var(--brain-2); }
+:root[data-theme="midnight"] { color-scheme: dark; --bg: #070d1f; --bg-2: #091126; --surface: #0c142e; --surface-2: #111a3a; --surface-3: #172246; --border: #1a2547; --border-strong: #283765; --text: #e8ecf9; --text-2: #93a3cf; --text-3: #5b6d9e; --accent: #5ec9f8; --accent-2: #48b4e6; --accent-ink: #041019; --accent-soft: rgba(94, 201, 248, 0.09); --accent-line: rgba(94, 201, 248, 0.28); --ok: #4ade96; --warn: #fbbf24; --err: #f87171; --glow: 0 0 24px rgba(94, 201, 248, 0.16); --grid: rgba(232, 236, 249, 0.02); --brain-1: #8b7cff; --brain-2: #5ec9f8; --brain-3: #4ade96; --funnel-hot: #5ec9f8; --funnel-warm: #3f7fd9; --funnel-cold: #2e527e; --funnel-s0: #5ec9f8; --funnel-s1: #8b7cff; --funnel-s2: #e3d872; --funnel-s3: #2dd4bf; --funnel-s4: #4ade96; --funnel-s5: #f096c8; --funnel-s6: #f0a05a; --kg-tool: var(--brain-2); }
+:root[data-theme="ember"] { color-scheme: dark; --bg: #0c0806; --bg-2: #100a08; --surface: #140d0a; --surface-2: #1a120d; --surface-3: #221711; --border: #241812; --border-strong: #38251b; --text: #f2e9e2; --text-2: #b39a8c; --text-3: #755f52; --accent: #e35c35; --accent-2: #c94e2c; --accent-ink: #180a05; --accent-soft: rgba(227, 92, 53, 0.1); --accent-line: rgba(227, 92, 53, 0.3); --ok: #4ade96; --warn: #fbbf24; --err: #ff6259; --glow: 0 0 24px rgba(227, 92, 53, 0.2); --grid: rgba(242, 233, 226, 0.02); --brain-1: #e35c35; --brain-2: #f0a05a; --brain-3: #d98d62; --funnel-hot: #e35c35; --funnel-warm: #b25538; --funnel-cold: #6e4636; --funnel-s0: #e35c35; --funnel-s1: #f0a05a; --funnel-s2: #e3d872; --funnel-s3: #2dd4bf; --funnel-s4: #4ade96; --funnel-s5: #f096c8; --funnel-s6: #b5651d; --kg-tool: var(--brain-2); }
+:root, :root[data-theme="mono"] { color-scheme: dark; --bg: #0a0a0a; --bg-2: #0a0a0a; --surface: #0a0a0a; --surface-2: #141414; --surface-3: #1c1c1c; --border: #242424; --border-strong: #3a3a3a; --text: #f2f2f2; --text-2: #9c9c9c; --text-3: #5c5c5c; --accent: #f2f2f2; --accent-2: #d4d4d4; --accent-ink: #0a0a0a; --accent-soft: rgba(242, 242, 242, 0.06); --accent-line: rgba(242, 242, 242, 0.25); --ok: #2fd36f; --warn: #ffb000; --err: #ff2d3f; --glow: none; --grid: transparent; --hairline: #1c1c1c; --brain-1: #f2f2f2; --brain-2: #9c9c9c; --brain-3: #5c5c5c; --funnel-hot: var(--ok); --funnel-warm: var(--warn); --funnel-cold: #5c5c5c; --funnel-s0: #f2f2f2; --funnel-s1: #bdbdbd; --funnel-s2: #8a8a8a; --funnel-s3: #6e6e6e; --funnel-s4: var(--ok); --funnel-s5: #575757; --funnel-s6: #474747; --kg-tool: #ff2d3f; }
+:root[data-theme="mono-light"] { color-scheme: light; --bg: #f5f6f8; --bg-2: #eef0f3; --surface: #ffffff; --surface-2: #eceef1; --surface-3: #e2e5ea; --border: #d6dae0; --border-strong: #bcc2ca; --text: #1b1e23; --text-2: #4c525b; --text-3: #737a84; --accent: #1b1e23; --accent-2: #363b42; --accent-ink: #ffffff; --accent-soft: rgba(27, 30, 35, 0.06); --accent-line: rgba(27, 30, 35, 0.16); --ok: #17924e; --warn: #b7791f; --err: #d92d20; --glow: 0 1px 2px rgba(27, 30, 35, 0.06); --grid: transparent; --hairline: #e7e9ed; --brain-1: #6d5cf0; --brain-2: #2b8fd8; --brain-3: #17924e; --funnel-hot: #d92d20; --funnel-warm: #b7791f; --funnel-cold: #6b83a3; --funnel-s0: #2b8fd8; --funnel-s1: #6d5cf0; --funnel-s2: #b7791f; --funnel-s3: #0f9c8a; --funnel-s4: #17924e; --funnel-s5: #c04a8a; --funnel-s6: #7a828c; --kg-tool: #d92d20; }
+:root[data-theme="dark"] { --hairline: #141b16; }
+:root[data-theme="light"] { --hairline: #e4dbc9; }
+:root[data-theme="midnight"] { --hairline: #131c3a; }
+:root[data-theme="ember"] { --hairline: #1d130e; }
+body { background-color: var(--bg); font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; color: var(--text); -webkit-font-smoothing: antialiased; background-image: repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 48px); }
+::selection { background: var(--accent); color: var(--accent-ink); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: none; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 0px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+.hoverable { transition: border-color 0.15s, background-color 0.15s; }
+.hoverable:hover { border-color: var(--border-strong); }
+.hoverable:active { transition-duration: 0.06s; }
+.emblem { transition: none; }
+.group:hover .emblem, .hoverable:hover .emblem { transform: none; filter: none; }
+.org-connector { position: relative; }
+.org-connector::before { content: ""; position: absolute; top: -16px; left: 50%; width: 1px; height: 16px; background: var(--border-strong); }
+.dot { width: 6px; height: 6px; border-radius: 0px; flex-shrink: 0; position: relative; display: inline-block; }
+.dot.ok { background: var(--ok); }
+.dot.ok.pulse { animation: 2.6s steps(1) 0s infinite normal none running led-blink; }
+.dot.warn { background: var(--warn); }
+.dot.err { background: var(--err); }
+.dot.off { background: none; border: 1px solid var(--text-3); }
+@keyframes led-blink { 
+  0%, 70%, 100% { opacity: 1; }
+  85% { opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot.ok.pulse { animation: auto ease 0s 1 normal none running none; }
+}
+.page-eyebrow::before { content: "//"; font-weight: 700; }
+.caret-blink::after { content: "▌"; margin-left: 4px; animation: 1.1s steps(1) 0s infinite normal none running blink; color: var(--accent); }
+@keyframes blink { 
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink::after { animation: auto ease 0s 1 normal none running none; }
+}
+.view { animation: view-in 0.24s var(--ease); }
+@keyframes view-in { 
+  0% { transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view { animation: auto ease 0s 1 normal none running none; }
+}
+.overlay-in { animation: 0.22s ease-out 0s 1 normal both running overlay-in; }
+@keyframes overlay-in { 
+  0% { opacity: 0; }
+}
+.panel-in { animation: panel-in 0.3s var(--ease) 0.05s both; }
+@keyframes panel-in { 
+  0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay-in, .panel-in { animation: auto ease 0s 1 normal none running none; }
+}
+@keyframes fin-tip-in { 
+  0% { opacity: 0; transform: translateX(-50%) translateY(5px) scale(0.94); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0px) scale(1); }
+}
+.fin-tip { animation: fin-tip-in 0.16s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .fin-tip { animation: auto ease 0s 1 normal none running none; }
+}
+.funnel-live { stroke-dasharray: 7, 5; animation: 0.9s linear 0s infinite normal none running funnel-dash; }
+@keyframes funnel-dash { 
+  100% { stroke-dashoffset: -12; }
+}
+.funnel-halo { transform-box: fill-box; transform-origin: center center; animation: 2.6s ease-out 0s infinite normal none running funnel-halo; }
+@keyframes funnel-halo { 
+  0% { transform: scale(0.5); opacity: 0.65; }
+  70%, 100% { transform: scale(2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .funnel-live { animation: auto ease 0s 1 normal none running none; }
+  .funnel-halo { animation: auto ease 0s 1 normal none running none; opacity: 0; }
+}
+.funnel-space-root:fullscreen { display: flex; flex-direction: column; justify-content: center; background: var(--bg); padding: 3vh 4vw; }
+.funnel-halo { transform-box: fill-box; transform-origin: center center; animation: 2.6s ease-out 0s infinite normal none running funnel-halo; }
+@keyframes funnel-halo { 
+  0% { transform: scale(0.5); opacity: 0.65; }
+  70%, 100% { transform: scale(2); opacity: 0; }
+}
+.funnel-hub-ring { transform-box: fill-box; transform-origin: center center; animation: 5.5s ease-in-out 0s infinite normal none running funnel-hub; }
+@keyframes funnel-hub { 
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.06); opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .funnel-halo, .funnel-hub-ring { animation: auto ease 0s 1 normal none running none; }
+  .funnel-halo { opacity: 0; }
+}
+.conductor-emblem { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; line-height: 0; }
+.conductor-emblem > * { grid-area: 1 / 1; }
+.conductor-core { position: relative; z-index: 2; width: calc(100% - 7px); height: calc(100% - 7px); display: grid; place-items: center; border-radius: 9999px; background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in oklab, var(--text) 12%, var(--surface)),
+    var(--bg) 74%
+  ); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.conductor-ring { z-index: 1; width: 100%; height: 100%; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--border-strong) 80%, transparent); }
+.conductor-sweep { z-index: 1; width: 100%; height: 100%; border-radius: 9999px; background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in oklab, var(--accent) 35%, transparent) 34deg,
+    var(--accent) 82deg,
+    transparent 104deg
+  ); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), rgb(0, 0, 0) calc(100% - 3px)); filter: drop-shadow(0 0 3px color-mix(in oklab, var(--accent) 55%, transparent)); opacity: 0; }
+.conductor-halo { z-index: 0; width: 100%; height: 100%; border-radius: 9999px; background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent) 32%, transparent),
+    transparent 68%
+  ); opacity: 0; }
+.conductor-emblem.thinking .conductor-sweep { opacity: 1; animation: 1.1s linear 0s infinite normal none running conductor-sweep; }
+.conductor-emblem.thinking .conductor-halo { animation: 1.9s ease-out 0s infinite normal none running conductor-halo; }
+.conductor-emblem.thinking .conductor-core { animation: 1.9s ease-in-out 0s infinite normal none running conductor-breathe; }
+@keyframes conductor-sweep { 
+  100% { transform: rotate(360deg); }
+}
+@keyframes conductor-halo { 
+  0% { transform: scale(0.7); opacity: 0.62; }
+  70%, 100% { transform: scale(2); opacity: 0; }
+}
+@keyframes conductor-breathe { 
+  0%, 100% { transform: scale(1); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  50% { transform: scale(1.05); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 65%, var(--border-strong)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conductor-emblem.thinking .conductor-sweep { animation: auto ease 0s 1 normal none running none; opacity: 0.55; }
+  .conductor-emblem.thinking .conductor-halo { animation: auto ease 0s 1 normal none running none; opacity: 0; }
+  .conductor-emblem.thinking .conductor-core { animation: auto ease 0s 1 normal none running none; }
+}
+.brain-stage { background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--brain-1) 10%, transparent), transparent 65%),
+    var(--surface); }
+.brain-ring { transform-origin: 260px 260px; }
+.brain-ring.r1 { animation: 80s linear 0s infinite normal none running brain-spin; }
+.brain-ring.r2 { animation: 140s linear 0s infinite reverse none running brain-spin; }
+.brain-ring.r3 { animation: 220s linear 0s infinite normal none running brain-spin; }
+.brain-sweep { transform-origin: 260px 260px; animation: 9s linear 0s infinite normal none running brain-spin; }
+@keyframes brain-spin { 
+  100% { transform: rotate(360deg); }
+}
+.brain-core-pulse { transform-origin: 260px 260px; animation: 3.2s ease-in-out 0s infinite normal none running brain-core; }
+@keyframes brain-core { 
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brain-ring, .brain-sweep, .brain-core-pulse { animation: auto ease 0s 1 normal none running none; }
+}
+.os-shell { transition: margin-right 420ms var(--ease); }
+html.conductor-dragging .os-shell { transition: none; }
+.placeholder\:text-os-dim::placeholder { color: var(--text-3); }
+.last\:border-0:last-child { border-width: 0px; }
+.hover\:scale-110:hover { --tw-scale-x: 1.1; --tw-scale-y: 1.1; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.hover\:border-os-accent:hover { border-color: var(--accent); }
+.hover\:border-os-border:hover { border-color: var(--border); }
+.hover\:border-os-border-strong:hover { border-color: var(--border-strong); }
+.hover\:border-os-dim:hover { border-color: var(--text-3); }
+.hover\:bg-\[var\(--text-1\)\]:hover { background-color: var(--text-1); }
+.hover\:bg-os-accent:hover { background-color: var(--accent); }
+.hover\:bg-os-surface2:hover { background-color: var(--surface-2); }
+.hover\:bg-os-text:hover { background-color: var(--text); }
+.hover\:pr-3\.5:hover { padding-right: 0.875rem; }
+.hover\:text-\[var\(--bg\,black\)\]:hover { color: var(--bg,black); }
+.hover\:text-os-accent:hover { color: var(--accent); }
+.hover\:text-os-bg:hover { color: var(--bg); }
+.hover\:text-os-err:hover { color: var(--err); }
+.hover\:text-os-muted:hover { color: var(--text-2); }
+.hover\:text-os-text:hover { color: var(--text); }
+.hover\:underline:hover { text-decoration-line: underline; }
+.hover\:opacity-100:hover { opacity: 1; }
+.hover\:opacity-70:hover { opacity: 0.7; }
+.hover\:opacity-80:hover { opacity: 0.8; }
+.hover\:shadow-\[var\(--glow\)\]:hover { --tw-shadow-color: var(--glow); --tw-shadow: var(--tw-shadow-colored); }
+.hover\:backdrop-blur:hover { --tw-backdrop-blur: blur(8px); backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); }
+.focus\:border-\[var\(--text-3\)\]:focus { border-color: var(--text-3); }
+.focus\:border-os-accent:focus { border-color: var(--accent); }
+.focus\:border-os-border-bright:focus { border-color: var(--border-strong); }
+.focus\:border-os-border-strong:focus { border-color: var(--border-strong); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus-visible\:ring-2:focus-visible { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.active\:cursor-grabbing:active { cursor: grabbing; }
+.disabled\:opacity-30:disabled { opacity: 0.3; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.disabled\:opacity-50:disabled { opacity: 0.5; }
+.group:hover .group-hover\:ml-2 { margin-left: 0.5rem; }
+.group:hover .group-hover\:max-w-\[130px\] { max-width: 130px; }
+.group:hover .group-hover\:scale-125 { --tw-scale-x: 1.25; --tw-scale-y: 1.25; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.group:hover .group-hover\:text-os-accent { color: var(--accent); }
+.group:hover .group-hover\:text-os-muted { color: var(--text-2); }
+.group:hover .group-hover\:text-os-text { color: var(--text); }
+.group:hover .group-hover\:text-white { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+.group:hover .group-hover\:opacity-100 { opacity: 1; }
+.group:focus-visible .group-focus-visible\:opacity-100 { opacity: 1; }
+@media (max-width: 1100px) {
+  .max-\[1100px\]\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }
+  .max-\[1100px\]\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+@media (max-width: 900px) {
+  .max-\[900px\]\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+@media (max-width: 820px) {
+  .max-\[820px\]\:inset-x-0 { left: 0px; right: 0px; }
+  .max-\[820px\]\:bottom-0 { bottom: 0px; }
+  .max-\[820px\]\:top-auto { top: auto; }
+  .max-\[820px\]\:hidden { display: none; }
+  .max-\[820px\]\:max-h-\[62vh\] { max-height: 62vh; }
+  .max-\[820px\]\:w-full { width: 100%; }
+  .max-\[820px\]\:rounded-t-lg-t { border-top-left-radius: 0px; border-top-right-radius: 0px; }
+  .max-\[820px\]\:border-l-0 { border-left-width: 0px; }
+  .max-\[820px\]\:border-t { border-top-width: 1px; }
+}
+@media (min-width: 640px) {
+  .sm\:inline { display: inline; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .sm\:p-8 { padding: 2rem; }
+}
+@media (min-width: 768px) {
+  .md\:block { display: block; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .lg\:block { display: block; }
+  .lg\:h-\[680px\] { height: 680px; }
+  .lg\:max-h-none { max-height: none; }
+  .lg\:w-16 { width: 4rem; }
+  .lg\:w-72 { width: 18rem; }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .lg\:grid-cols-\[1\.15fr_1fr_0\.85fr\] { grid-template-columns: 1.15fr 1fr 0.85fr; }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:items-stretch { align-items: stretch; }
+}
+@media (min-width: 1280px) {
+  .xl\:col-span-2 { grid-column: span 2 / span 2; }
+  .xl\:block { display: block; }
+  .xl\:h-6 { height: 1.5rem; }
+  .xl\:w-px { width: 1px; }
+  .xl\:rotate-90 { --tw-rotate: 90deg; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .xl\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0px, 1fr)); }
+  .xl\:flex-row { flex-direction: row; }
+  .xl\:flex-col { flex-direction: column; }
+  .xl\:items-stretch { align-items: stretch; }
+  .xl\:\[writing-mode\:vertical-rl\] { writing-mode: vertical-rl; }
+}
+@media (min-width: 1536px) {
+  .\32 xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .\32 xl\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0px, 1fr)); }
+}
+@media (min-width: 1800px) {
+  .wide\:max-w-\[1760px\] { max-width: 1760px; }
+  .wide\:gap-8 { gap: 2rem; }
+  .wide\:rounded-2xl { border-radius: 1rem; }
+  .wide\:border { border-width: 1px; }
+  .wide\:border-os-border { border-color: var(--border); }
+  .wide\:bg-os-surface { background-color: var(--surface); }
+  .wide\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .wide\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .wide\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+}
+@media (min-width: 2200px) {
+  .ultra\:max-w-none { max-width: none; }
+  .ultra\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0px, 1fr)); }
+  .ultra\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0px, 1fr)); }
+  .ultra\:gap-12 { gap: 3rem; }
+  .ultra\:px-12 { padding-left: 3rem; padding-right: 3rem; }
+}
+
+
+.__className_81aec9 { font-family: __JetBrains_Mono_Fallback_81aec9, __JetBrains_Mono_Fallback_Fallback_81aec9; font-style: normal; }
+.__variable_81aec9 { --font-mono: '__JetBrains_Mono_Fallback_81aec9', '__JetBrains_Mono_Fallback_Fallback_81aec9'; }</style><meta name="robots" content="noindex"><style>@media(max-width:760px){body>aside:first-of-type{position:sticky!important;top:0;width:100%!important;border-right:0!important;border-bottom:1px solid #2a2a2e;background:#050505!important;z-index:40!important}body>aside:first-of-type>div{display:none!important}body>aside:first-of-type nav{flex-direction:row!important;overflow-x:auto!important;padding:8px 10px!important;gap:6px!important}body>aside:first-of-type nav>:not(a){display:contents}body>aside:first-of-type nav>:not(a)>:not(a){display:none}body>aside:first-of-type nav a{flex:none;min-height:42px;white-space:nowrap}.os-shell{margin-left:0!important}body>button.fixed{display:none}}</style></head><body><aside class="fixed inset-y-0 left-0 z-20 flex w-[232px] flex-col border-r border-os-border bg-os-bg2"><div class="flex items-center gap-[11px] px-[18px] pb-[18px] pt-5"><svg viewBox="0 0 100 100" width="34" height="34" class="shrink-0" role="img" aria-label="OpsBrain"><g fill="none" stroke="currentColor" stroke-width="6.64"><rect x="19.2" y="19.2" width="61.6" height="61.6"></rect><circle cx="50" cy="50" r="9" fill="currentColor" stroke="none"></circle></g></svg><div><div class="truncate text-[13px] font-bold uppercase tracking-[0.14em]">OPSBRAIN</div><div class="mt-[3px] whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-os-dim">v3 · Operator Mode</div></div></div><nav class="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2.5 pb-2"><div class="px-2.5 pb-1.5 pt-3.5 font-mono text-[9px] uppercase tracking-[0.18em] text-os-dim">Operate</div><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="home.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house h-[15px] w-[15px] shrink-0 opacity-85"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="comms.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square h-[15px] w-[15px] shrink-0 opacity-85"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Comms</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-[var(--accent-line)] bg-[var(--accent-soft)] text-os-accent" href="funnel.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-filter h-[15px] w-[15px] shrink-0 opacity-85"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>Funnel</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="workflows.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-workflow h-[15px] w-[15px] shrink-0 opacity-85"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Workflows</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="finances.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet h-[15px] w-[15px] shrink-0 opacity-85"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Finances</a><div class="px-2.5 pb-1.5 pt-3.5 font-mono text-[9px] uppercase tracking-[0.18em] text-os-dim">Agents</div><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="agents.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users h-[15px] w-[15px] shrink-0 opacity-85"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Agents</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="tasks.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-[15px] w-[15px] shrink-0 opacity-85"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>Tasks</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="skills.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-[15px] w-[15px] shrink-0 opacity-85"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>Skills</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="org.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-network h-[15px] w-[15px] shrink-0 opacity-85"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>Org Chart</a><div class="px-2.5 pb-1.5 pt-3.5 font-mono text-[9px] uppercase tracking-[0.18em] text-os-dim">Intelligence</div><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="brain.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain h-[15px] w-[15px] shrink-0 opacity-85"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path><path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path><path d="M19.938 10.5a4 4 0 0 1 .585.396"></path><path d="M6 18a4 4 0 0 1-1.967-.516"></path><path d="M19.967 17.484A4 4 0 0 1 18 18"></path></svg>G-Brain</a><div class="px-2.5 pb-1.5 pt-3.5 font-mono text-[9px] uppercase tracking-[0.18em] text-os-dim">System</div><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="integrations.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plug h-[15px] w-[15px] shrink-0 opacity-85"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg>Connections</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="roadmap.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map h-[15px] w-[15px] shrink-0 opacity-85"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>Roadmap</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="#" data-off><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-column h-[15px] w-[15px] shrink-0 opacity-85"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Analytics</a><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="#" data-off><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid h-[15px] w-[15px] shrink-0 opacity-85"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>Reference Model</a><div class="px-2.5 pb-1.5 pt-3.5 font-mono text-[9px] uppercase tracking-[0.18em] text-os-dim">Variants</div><a class="flex items-center gap-2.5 rounded-sm-t border px-2.5 py-[7px] text-[13.5px] font-medium transition-colors border-transparent text-os-muted hover:bg-os-surface2 hover:text-os-text" href="#" data-off><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers h-[15px] w-[15px] shrink-0 opacity-85"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>Personas</a></nav><div class="flex flex-col gap-2 border-t border-os-border px-[18px] py-3.5"><div class="flex items-center gap-2 whitespace-nowrap font-mono text-[10px] text-os-muted"><span class="dot ok pulse"></span> <!-- -->2/10<!-- --> systems live</div><div class="whitespace-nowrap font-mono text-[10px] text-os-dim">local sqlite · honest status · real agents</div></div></aside><div class="os-shell ml-[232px] flex min-h-screen min-w-0 flex-col" style="margin-right:var(--conductor-w, 0px)"><div class="sticky top-0 z-30 flex h-[52px] shrink-0 items-center gap-3.5 border-b border-os-border bg-os-bg2/70 px-6 backdrop-blur"><div class="flex items-center gap-[7px] whitespace-nowrap font-mono text-[11px] tracking-[0.04em] text-os-dim"><span class="truncate">opsbrain</span><span class="opacity-45">/</span><span class="text-os-text">funnel</span></div><div class="ml-auto flex items-center gap-2.5"><div class="relative"><button title="Choose a theme" aria-label="Choose a theme" aria-expanded="false" class="grid h-[30px] w-[30px] place-items-center rounded-sm-t border border-os-border bg-os-surface text-os-muted transition-colors hover:border-os-border-strong hover:text-os-text"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette h-3.5 w-3.5"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg></button></div><button title="Command palette (⌘K)" class="grid h-[30px] w-[30px] place-items-center rounded-sm-t border border-os-border bg-os-surface text-os-muted transition-colors hover:border-os-border-strong hover:text-os-text"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button title="Ask the Conductor about this screen" aria-label="Open the Conductor agent panel" class="grid h-[30px] w-[30px] place-items-center rounded-sm-t border border-os-border bg-os-surface text-os-muted transition-colors hover:border-os-border-strong hover:text-os-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bot h-3.5 w-3.5"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg></button></div></div><main class="min-w-0 flex-1 px-8 pb-16 pt-7 wide:px-10 ultra:px-12"><div class="mx-auto max-w-[1280px] wide:max-w-[1760px] ultra:max-w-none"><div class="view"><div><header class="mb-2 flex items-end justify-between gap-4"><h1 class="text-[25px] font-bold uppercase leading-[1.1] tracking-[0.06em]">Funnel</h1><div class="flex shrink-0 items-center gap-2"><span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm-t border px-2 py-[3px] font-mono text-[9.5px] uppercase tracking-[0.14em] border-[color-mix(in_oklab,var(--warn)_35%,transparent)] bg-[color-mix(in_oklab,var(--warn)_9%,transparent)] text-os-warn border-dashed">demo data</span><span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm-t border px-2 py-[3px] font-mono text-[9.5px] uppercase tracking-[0.14em] border-[var(--accent-line)] bg-[var(--accent-soft)] text-os-accent ">5<!-- -->/<!-- -->9<!-- --> converted · <!-- -->$26,720</span></div></header><div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5"><span class="flex items-center gap-1.5"><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-[var(--accent-line)] bg-[var(--accent-soft)] text-os-accent" href="funnel.html">All clients</a><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-os-border text-os-dim hover:border-os-border-strong hover:text-os-muted" href="funnel.html"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:#7dd3fc"></span>Client Services</a><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-os-border text-os-dim hover:border-os-border-strong hover:text-os-muted" href="funnel.html"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:#fbbf24"></span>Products</a></span><span class="h-3 w-px bg-os-border"></span><span class="flex items-center gap-2.5"><span title="Set ATTIO_API_KEY in .env.local — Attio → Workspace settings → Developers → API keys (read scope is enough)." class="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-os-dim">○<!-- --> <!-- -->Attio (CRM)</span></span><span class="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide"><a title="Open space left → right — every lead orbits the stage it's in now" class="text-os-accent" href="funnel.html">flow</a><span class="text-os-dim">·</span><a title="Circle, outside → in — center is the purchase" class="text-os-dim hover:text-os-muted" href="funnel.html">radial</a><span class="mx-1 h-3 w-px bg-os-border"></span><a class="text-os-accent" href="funnel.html">live funnel</a><span class="text-os-dim">·</span><a class="text-os-dim hover:text-os-muted" href="funnel.html">archive (<!-- -->1<!-- -->)</a></span></div><section><div class="rounded-lg-t border border-os-border bg-os-surface p-2"><div class="funnel-space-root relative"><button aria-label="Fullscreen" class="absolute right-1 top-1 z-20 rounded-sm-t border border-os-border bg-os-surface2 p-1.5 text-os-dim transition-colors hover:border-os-border-strong hover:text-os-text"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 h-3.5 w-3.5"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button><svg viewBox="0 0 1100 460" class="block w-full" role="img" aria-label="Clients orbiting their funnel stage from first touch to conversion"><line x1="100" x2="1000" y1="216" y2="216" stroke="var(--border)"></line><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><circle r="1.8" fill="var(--funnel-warm)" opacity="0"></circle><g><circle class="funnel-hub-ring" cx="100" cy="216" r="34" fill="none" stroke="var(--funnel-s0)" stroke-opacity="0.45" stroke-dasharray="3 7" style="animation-delay: 0s;"></circle><circle cx="100" cy="216" r="24" fill="var(--surface-2)" stroke="var(--funnel-s0)" stroke-opacity="0.6" stroke-width="1.2"></circle><circle cx="100" cy="216" r="2.5" fill="var(--funnel-s0)"></circle><text x="100" y="140" text-anchor="middle" fill="var(--text-2)" font-size="10.5" font-family="var(--font-mono)" style="text-transform: uppercase; letter-spacing: 0.16em;">First touch</text><text x="100" y="156" text-anchor="middle" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">9</text></g><g><circle class="funnel-hub-ring" cx="325" cy="216" r="34" fill="none" stroke="var(--funnel-s1)" stroke-opacity="0.45" stroke-dasharray="3 7" style="animation-delay: 0.6s;"></circle><circle cx="325" cy="216" r="24" fill="var(--surface-2)" stroke="var(--funnel-s1)" stroke-opacity="0.6" stroke-width="1.2"></circle><circle cx="325" cy="216" r="2.5" fill="var(--funnel-s1)"></circle><text x="325" y="140" text-anchor="middle" fill="var(--text-2)" font-size="10.5" font-family="var(--font-mono)" style="text-transform: uppercase; letter-spacing: 0.16em;">Engaged</text><text x="325" y="156" text-anchor="middle" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">9 · 100%</text></g><g><circle class="funnel-hub-ring" cx="550" cy="216" r="34" fill="none" stroke="var(--funnel-s2)" stroke-opacity="0.45" stroke-dasharray="3 7" style="animation-delay: 1.2s;"></circle><circle cx="550" cy="216" r="24" fill="var(--surface-2)" stroke="var(--funnel-s2)" stroke-opacity="0.6" stroke-width="1.2"></circle><circle cx="550" cy="216" r="2.5" fill="var(--funnel-s2)"></circle><text x="550" y="140" text-anchor="middle" fill="var(--text-2)" font-size="10.5" font-family="var(--font-mono)" style="text-transform: uppercase; letter-spacing: 0.16em;">Nurtured</text><text x="550" y="156" text-anchor="middle" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">8 · 88.9%</text></g><g><circle class="funnel-hub-ring" cx="775" cy="216" r="34" fill="none" stroke="var(--funnel-s3)" stroke-opacity="0.45" stroke-dasharray="3 7" style="animation-delay: 1.8s;"></circle><circle cx="775" cy="216" r="24" fill="var(--surface-2)" stroke="var(--funnel-s3)" stroke-opacity="0.6" stroke-width="1.2"></circle><circle cx="775" cy="216" r="2.5" fill="var(--funnel-s3)"></circle><text x="775" y="140" text-anchor="middle" fill="var(--text-2)" font-size="10.5" font-family="var(--font-mono)" style="text-transform: uppercase; letter-spacing: 0.16em;">Opted in</text><text x="775" y="156" text-anchor="middle" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">7 · 87.5%</text></g><g><circle class="funnel-hub-ring" cx="1000" cy="216" r="44" fill="none" stroke="var(--funnel-s4)" stroke-opacity="0.45" stroke-dasharray="3 7" style="animation-delay: 2.4s;"></circle><circle cx="1000" cy="216" r="34" fill="var(--surface-2)" stroke="var(--funnel-s4)" stroke-opacity="0.6" stroke-width="1.2"></circle><circle cx="1000" cy="216" r="2.5" fill="var(--funnel-s4)"></circle><text x="1000" y="130" text-anchor="middle" fill="var(--text-2)" font-size="10.5" font-family="var(--font-mono)" style="text-transform: uppercase; letter-spacing: 0.16em;">Converted</text><text x="1000" y="146" text-anchor="middle" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">5 · 71.4%</text></g><g transform="translate(814.8, 218.7)" style="cursor: pointer;"><circle r="7.22" fill="none" stroke="var(--funnel-s3)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="4.72" fill="var(--funnel-s3)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(744.6, 233.5)" style="cursor: pointer;"><circle r="6.98" fill="none" stroke="var(--funnel-s3)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="4.48" fill="var(--funnel-s3)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(555.3, 178.3)" style="cursor: pointer;"><circle r="6.26" fill="none" stroke="var(--funnel-s2)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="3.76" fill="var(--funnel-s2)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(1018.9, 247.7)" style="cursor: pointer;"><circle class="funnel-halo" r="8.5" fill="none" stroke="var(--ok)" style="animation-delay: 1.2s; animation-duration: 3.4s;"></circle><circle r="8" fill="none" stroke="var(--ok)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="10.5" fill="none" stroke="var(--ok)" stroke-width="0.6" opacity="0.2375"></circle><circle r="5.5" fill="var(--ok)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(958.6, 200.9)" style="cursor: pointer;"><circle class="funnel-halo" r="8.35" fill="none" stroke="var(--ok)" style="animation-delay: 1.6s; animation-duration: 3.4s;"></circle><circle r="7.85" fill="none" stroke="var(--ok)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="5.35" fill="var(--ok)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(1041.4, 208.1)" style="cursor: pointer;"><circle class="funnel-halo" r="8.35" fill="none" stroke="var(--ok)" style="animation-delay: 2s; animation-duration: 3.4s;"></circle><circle r="7.85" fill="none" stroke="var(--ok)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="5.35" fill="var(--ok)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(969.4, 247.2)" style="cursor: pointer;"><circle class="funnel-halo" r="8.5" fill="none" stroke="var(--ok)" style="animation-delay: 0s; animation-duration: 3.4s;"></circle><circle r="8" fill="none" stroke="var(--ok)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="10.5" fill="none" stroke="var(--ok)" stroke-width="0.6" opacity="0.2375"></circle><circle r="5.5" fill="var(--ok)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(981.8, 181.9)" style="cursor: pointer;"><circle class="funnel-halo" r="8.5" fill="none" stroke="var(--ok)" style="animation-delay: 0.4s; animation-duration: 3.4s;"></circle><circle r="8" fill="none" stroke="var(--ok)" stroke-width="0.8" opacity="0.33249999999999996"></circle><circle r="10.5" fill="none" stroke="var(--ok)" stroke-width="0.6" opacity="0.2375"></circle><circle r="5.5" fill="var(--ok)" stroke="var(--bg)" stroke-width="1" opacity="0.95"></circle></g><g transform="translate(361.0, 242.1)" style="cursor: pointer;"><circle r="5.75" fill="none" stroke="color-mix(in oklab, var(--err) 72%, var(--funnel-s1))" stroke-width="0.8" opacity="0.22065217391304343" stroke-dasharray="2 3"></circle><circle r="3.25" fill="color-mix(in oklab, var(--err) 72%, var(--funnel-s1))" stroke="var(--bg)" stroke-width="1" opacity="0.6304347826086956"></circle></g></svg><div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-wide text-os-dim"><span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background: var(--funnel-s1);"></span> hue = its stage</span><span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background: color-mix(in oklab, var(--err) 70%, var(--funnel-s1)); opacity: 0.6;"></span> fades red after 21d quiet → archive at 90d</span><span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[var(--ok)]"></span> converted</span><span class="ml-auto">size + closeness = ICP fit · movement resets the clock · click a node</span></div></div></div></section><section class="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2"><div class="rounded-lg-t border border-os-border bg-os-surface"><div class="flex items-baseline justify-between px-2.5 py-2"><span class="font-mono text-[9.5px] font-bold uppercase tracking-[0.22em] text-os-accent">push now</span><span class="font-mono text-[9px] uppercase tracking-wide text-os-dim">hot + moving — close them</span></div><a class="group flex items-baseline gap-2 border-t border-os-border px-2.5 py-1.5 transition-colors hover:bg-os-surface2" href="funnel.html"><span class="min-w-0 flex-1 truncate text-[12px] font-semibold group-hover:text-os-accent">Grace Osei</span><span class="hidden max-w-[120px] truncate text-[10.5px] text-os-dim sm:inline">Osei Accounting</span><span class="shrink-0 font-mono text-[9.5px] uppercase tracking-wide text-os-dim">Opted in</span><span class="shrink-0 font-mono text-[10px]" style="color:var(--text-3)">1<!-- -->d</span><span class="shrink-0 font-mono text-[10px] text-os-muted">74<!-- -->%</span></a></div><div class="rounded-lg-t border border-os-border bg-os-surface"><div class="flex items-baseline justify-between px-2.5 py-2"><span class="font-mono text-[9.5px] font-bold uppercase tracking-[0.22em] text-os-err">save now</span><span class="font-mono text-[9px] uppercase tracking-wide text-os-dim">fading toward the archive — highest likelihood first</span></div><a class="group flex items-baseline gap-2 border-t border-os-border px-2.5 py-1.5 transition-colors hover:bg-os-surface2" href="funnel.html"><span class="min-w-0 flex-1 truncate text-[12px] font-semibold group-hover:text-os-accent">Remy Cole</span><span class="shrink-0 font-mono text-[9.5px] uppercase tracking-wide text-os-dim">Engaged</span><span class="shrink-0 font-mono text-[10px]" style="color:color-mix(in oklab, var(--err) 72%, var(--text-2))">70<!-- -->d</span><span class="shrink-0 font-mono text-[10px] text-os-muted">25<!-- -->%</span></a></div></section><section class="mt-8"><div class="mb-3 flex items-baseline justify-between gap-3"><div class="min-w-0 flex-1"><div class="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-os-dim"><span class="whitespace-nowrap">Journey data</span><span class="text-os-muted">9</span><span class="h-px flex-1 bg-os-border"></span></div></div></div><div class="mb-3 flex flex-wrap items-center gap-1.5"><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-[var(--accent-line)] bg-[var(--accent-soft)] text-os-accent" href="funnel.html">All segments</a><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-os-border text-os-dim hover:border-os-border-strong hover:text-os-muted" href="funnel.html"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:var(--funnel-s0)"></span>First touch<!-- --> (<!-- -->0<!-- -->)</a><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-os-border text-os-dim hover:border-os-border-strong hover:text-os-muted" href="funnel.html"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:var(--funnel-s1)"></span>Engaged<!-- --> (<!-- -->1<!-- -->)</a><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-os-border text-os-dim hover:border-os-border-strong hover:text-os-muted" href="funnel.html"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:var(--funnel-s2)"></span>Nurtured<!-- --> (<!-- -->1<!-- -->)</a><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-os-border text-os-dim hover:border-os-border-strong hover:text-os-muted" href="funnel.html"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:var(--funnel-s3)"></span>Opted in<!-- --> (<!-- -->2<!-- -->)</a><a class="rounded-sm-t border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide transition-colors border-os-border text-os-dim hover:border-os-border-strong hover:text-os-muted" href="funnel.html"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:var(--funnel-s4)"></span>Converted<!-- --> (<!-- -->5<!-- -->)</a></div><div class="overflow-x-auto rounded-lg-t border border-os-border bg-os-surface"><table class="w-full border-collapse text-left"><thead><tr class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-os-dim"><th class="px-3 pb-1 pt-3 font-normal">Client</th><th class="px-3 pb-1 pt-3 font-normal">Stage</th><th class="px-3 pb-1 pt-3 font-normal">Quiet</th><th class="px-3 pb-1 pt-3 font-normal">Relationship</th><th class="px-3 pb-1 pt-3 font-normal">Likelihood</th><th class="px-3 pb-1 pt-3 font-normal">Entry</th><th class="px-3 pb-1 pt-3 font-normal">Value</th><th class="px-3 pb-1 pt-3 font-normal">Contact</th></tr></thead><tbody><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#7dd3fc" title="Client Services"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Grace Osei — Osei Accounting">Grace Osei</span><span class="block truncate text-[10px] text-os-dim">Osei Accounting</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-muted">Opted in</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim">1<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-warm)">warm</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">74<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">organic</td><td class="max-w-[220px] px-3 py-2.5"><span class="font-mono text-[10.5px] text-os-dim">—</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><a href="#" data-off title="grace@osei-accounting.example.com" class="text-os-muted hover:text-os-accent">email</a><a href="#" data-off target="_blank" rel="noopener noreferrer" title="+15550100742" class="text-os-muted hover:text-os-accent">wa</a><a href="#" data-off title="+15550100742" class="text-os-muted hover:text-os-accent">sms</a></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-12-24"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Guest post: client-onboarding systems breakdown</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-24</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-12-25"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Visited the site twice, downloaded the checklist</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-25</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="nurtured · via manual · 2026-12-27"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Newsletter signup — welcome sequence started</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-27</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="opted_in · via manual · 2026-12-29"><span class="shrink-0 font-mono text-[10px] text-os-accent">☎</span><span class="truncate text-[11px] text-os-muted">Call request form submitted</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-29</span></span></span><span class="font-mono text-[10px] text-os-dim">→ …</span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#7dd3fc" title="Client Services"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Marcus Reid — Reid Roofing">Marcus Reid — Reid Roofing</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-muted">Opted in</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim">2<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-warm)">warm</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">66<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">ads</td><td class="max-w-[220px] px-3 py-2.5"><span class="font-mono text-[10.5px] text-os-dim">—</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-12-22"><span class="shrink-0 font-mono text-[10px] text-os-accent">▣</span><span class="truncate text-[11px] text-os-muted">Search ad: "book 20 estimates/mo on autopilot"</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-22</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-12-22"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Lead form opened, case-study video 60%</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-22</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="nurtured · via manual · 2026-12-25"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Follow-up sequence day 2 — case study clicked</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-25</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="opted_in · via manual · 2026-12-28"><span class="shrink-0 font-mono text-[10px] text-os-accent">☎</span><span class="truncate text-[11px] text-os-muted">Discovery call booked for Friday</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-28</span></span></span><span class="font-mono text-[10px] text-os-dim">→ …</span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#fbbf24" title="Products"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Omar Said">Omar Said</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-err">Nurtured</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-err">10<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-warm)">warm</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">42<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">organic</td><td class="max-w-[220px] px-3 py-2.5"><span class="font-mono text-[10.5px] text-os-dim">—</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-12-06"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Podcast guest spot — show notes link</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-06</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-12-06"><span class="shrink-0 font-mono text-[10px] text-os-accent">✉</span><span class="truncate text-[11px] text-os-muted">Asked about the template library in DMs</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-06</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="nurtured · via manual · 2026-12-18"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Lead magnet delivered, day-1 email opened</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-18</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="nurtured · via manual · 2026-12-20"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Newsletter: customer-win breakdown clicked</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-20</span></span></span><span class="font-mono text-[10px] text-os-dim">→ …</span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#7dd3fc" title="Client Services"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Ines Duarte — Harbor Dental">Ines Duarte — Harbor Dental</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-ok">Converted</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim">23<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-hot)">hot</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">100<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">organic</td><td class="max-w-[220px] px-3 py-2.5"><span class="block truncate font-mono text-[10.5px] text-os-ok" title="Client Services — intake automation (sprint)">$9,500<!-- --> · Client Services — intake automation (sprint)</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-11-29"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Talk at a local business meetup</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-29</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-11-30"><span class="shrink-0 font-mono text-[10px] text-os-accent">✉</span><span class="truncate text-[11px] text-os-muted">DM: "does this work for dental?"</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-30</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="opted_in · via manual · 2026-12-03"><span class="shrink-0 font-mono text-[10px] text-os-accent">☎</span><span class="truncate text-[11px] text-os-muted">Discovery call via link-in-bio</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-03</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="converted · via manual · 2026-12-07"><span class="shrink-0 font-mono text-[10px] text-os-accent">$</span><span class="truncate text-[11px] text-os-muted">Signed — deposit via Stripe invoice</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">12-07</span></span></span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#fbbf24" title="Products"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Dana Frost">Dana Frost</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-ok">Converted</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim">40<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-warm)">warm</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">95<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">ads</td><td class="max-w-[220px] px-3 py-2.5"><span class="block truncate font-mono text-[10.5px] text-os-ok" title="Products — Template Library (annual)">$240<!-- --> · Products — Template Library (annual)</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-11-15"><span class="shrink-0 font-mono text-[10px] text-os-accent">▣</span><span class="truncate text-[11px] text-os-muted">Search ad: "operations templates for founders"</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-15</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-11-16"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Browsed the template gallery twice</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-16</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="opted_in · via manual · 2026-11-18"><span class="shrink-0 font-mono text-[10px] text-os-accent">▶</span><span class="truncate text-[11px] text-os-muted">Attended the live walkthrough session</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-18</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="converted · via manual · 2026-11-20"><span class="shrink-0 font-mono text-[10px] text-os-accent">$</span><span class="truncate text-[11px] text-os-muted">Annual plan — Stripe checkout</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-20</span></span></span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#7dd3fc" title="Client Services"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Theo Marsh — Marsh Fitness Group">Theo Marsh — Marsh Fitness Group</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-ok">Converted</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim">37<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-warm)">warm</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">95<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">organic</td><td class="max-w-[220px] px-3 py-2.5"><span class="block truncate font-mono text-[10.5px] text-os-ok" title="Client Services — ops retainer (monthly)">$4,500<!-- --> · Client Services — ops retainer (monthly)</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-11-12"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Referral from a past client</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-12</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-11-13"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Case-study page dwell 4m after intro email</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-13</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="nurtured · via manual · 2026-11-16"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">ROI one-pager emailed after form fill</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-16</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="opted_in · via manual · 2026-11-19"><span class="shrink-0 font-mono text-[10px] text-os-accent">☎</span><span class="truncate text-[11px] text-os-muted">Demo call — 3 locations scoped</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-19</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="converted · via manual · 2026-11-23"><span class="shrink-0 font-mono text-[10px] text-os-accent">$</span><span class="truncate text-[11px] text-os-muted">Retainer live — Stripe subscription</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-23</span></span></span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#7dd3fc" title="Client Services"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Nina Vale — Vale &amp; Partners Law">Nina Vale — Vale &amp; Partners Law</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-ok">Converted</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim">43<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-hot)">hot</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">100<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">organic</td><td class="max-w-[220px] px-3 py-2.5"><span class="block truncate font-mono text-[10.5px] text-os-ok" title="Client Services — intake automation (sprint)">$12,000<!-- --> · Client Services — intake automation (sprint)</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-11-03"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Article: client-intake automation teardown</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-03</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-11-05"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Replied to newsletter — "this is our exact bottleneck"</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-05</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="opted_in · via manual · 2026-11-10"><span class="shrink-0 font-mono text-[10px] text-os-accent">☎</span><span class="truncate text-[11px] text-os-muted">Discovery call booked via site</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-10</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="nurtured · via manual · 2026-11-13"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Proposal + walkthrough video sent, viewed 3×</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-13</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="converted · via manual · 2026-11-17"><span class="shrink-0 font-mono text-[10px] text-os-accent">$</span><span class="truncate text-[11px] text-os-muted">Signed — 50% deposit via Stripe invoice</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-17</span></span></span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#fbbf24" title="Products"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Jules Baker">Jules Baker</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-ok">Converted</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim">49<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-hot)">hot</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">100<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">organic</td><td class="max-w-[220px] px-3 py-2.5"><span class="block truncate font-mono text-[10.5px] text-os-ok" title="Products — Operations Playbook (one-time)">$480<!-- --> · Products — Operations Playbook (one-time)</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-11-01"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Newsletter: "systems that run themselves" issue</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-01</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-11-03"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Clicked the playbook preview chapter</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-03</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="nurtured · via manual · 2026-11-06"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Day-3 email: customer case study</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-06</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="opted_in · via manual · 2026-11-09"><span class="shrink-0 font-mono text-[10px] text-os-accent">$</span><span class="truncate text-[11px] text-os-muted">Started checkout from the sales page</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-09</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="converted · via manual · 2026-11-11"><span class="shrink-0 font-mono text-[10px] text-os-accent">$</span><span class="truncate text-[11px] text-os-muted">Paid in full — Stripe checkout</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">11-11</span></span></span></div></td></tr><tr class="border-t border-os-border"><td class="px-3 py-2.5"><span class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:#fbbf24" title="Products"></span><span class="min-w-0"><span class="block truncate text-[12.5px] font-semibold" title="Remy Cole">Remy Cole</span></span></span></td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide"><span class="text-os-err">Engaged</span></td><td class="px-3 py-2.5 font-mono text-[11px] text-os-dim" style="color:color-mix(in oklab, var(--err) 72%, var(--text-2))">70<!-- -->d</td><td class="px-3 py-2.5 font-mono text-[10.5px] capitalize" style="color:var(--funnel-cold)">cold</td><td class="px-3 py-2.5 font-mono text-[11px] text-os-muted">25<!-- -->%</td><td class="px-3 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-os-dim">organic</td><td class="max-w-[220px] px-3 py-2.5"><span class="font-mono text-[10.5px] text-os-dim">—</span></td><td class="px-3 py-2.5"><span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide"><span class="text-os-dim">—</span></span></td></tr><tr><td colspan="8" class="px-3 pb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="flex items-center gap-1.5"><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="first_touch · via manual · 2026-10-07"><span class="shrink-0 font-mono text-[10px] text-os-accent">◉</span><span class="truncate text-[11px] text-os-muted">Blog post: "fire your ops consultant"</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">10-07</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-10-11"><span class="shrink-0 font-mono text-[10px] text-os-accent">✉</span><span class="truncate text-[11px] text-os-muted">DM convo, asked for pricing</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">10-11</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-10-17"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Pricing breakdown sent, opened twice</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">10-17</span></span></span><span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-os-dim">→</span><span class="inline-flex max-w-[260px] items-center gap-1.5 rounded-sm-t border border-os-border bg-os-surface2 px-2 py-1" title="engaged · via manual · 2026-10-21"><span class="shrink-0 font-mono text-[10px] text-os-accent">@</span><span class="truncate text-[11px] text-os-muted">Follow-up: "circling back" — no reply since</span><span class="shrink-0 font-mono text-[9.5px] text-os-dim">10-21</span></span></span><span class="font-mono text-[10px] text-os-dim">→ …</span></div></td></tr></tbody></table></div></section></div></div></div></main></div><button aria-label="Open the Conductor agent panel" title="Ask the Conductor about this screen" class="group fixed bottom-5 right-5 z-40 flex items-center rounded-full border border-os-border-strong bg-os-surface/90 p-2.5 opacity-60 backdrop-blur transition-all duration-300 hover:opacity-100 hover:pr-3.5" style="transition-timing-function:var(--ease);box-shadow:none"><span role="img" aria-label="Agent" class="emblem inline-block shrink-0 " style="width:17px;height:17px;color:var(--text)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 1.5 L14.6 9.4 L22.5 12 L14.6 14.6 L12 22.5 L9.4 14.6 L1.5 12 L9.4 9.4 Z" fill="var(--text)"></path></svg></span><span class="max-w-0 overflow-hidden whitespace-nowrap font-mono text-[10.5px] tracking-wide text-os-muted transition-all duration-300 group-hover:ml-2 group-hover:max-w-[130px]" style="transition-timing-function:var(--ease)">Ask Conductor</span></button><aside aria-hidden="true" class="fixed inset-y-0 right-0 z-50 flex max-w-[92vw] flex-col border-l border-os-border-strong bg-os-surface transition-transform duration-[420ms] translate-x-full" style="transition-timing-function:var(--ease);width:380px"><div title="Drag to resize" class="absolute inset-y-0 left-0 z-10 w-1.5 cursor-col-resize hover:bg-os-accent/30" style="touch-action:none"></div><div class="absolute -left-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1.5 transition-opacity duration-300 pointer-events-none opacity-0"><button aria-label="Widen the panel" title="Wider" class="grid h-7 w-7 place-items-center rounded-full border border-os-border-strong bg-os-surface text-os-dim shadow-sm transition-colors hover:text-os-accent disabled:opacity-30"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left h-3.5 w-3.5"><path d="m15 18-6-6 6-6"></path></svg></button><button aria-label="Slide the panel away" title="Slide away" class="grid h-7 w-7 place-items-center rounded-full border border-os-border-strong bg-os-surface text-os-dim shadow-sm transition-colors hover:text-os-text"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-3.5 w-3.5"><path d="m9 18 6-6-6-6"></path></svg></button></div><header class="flex items-center gap-2.5 border-b border-os-border px-4 py-3"><span class="conductor-emblem shrink-0" style="width:32px;height:32px"><span class="conductor-halo" aria-hidden="true"></span><span class="conductor-sweep" aria-hidden="true"></span><span class="conductor-ring" aria-hidden="true"></span><span class="conductor-core"><span role="img" aria-label="Agent" class="emblem inline-block shrink-0 " style="width:18px;height:18px;color:var(--text)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 1.5 L14.6 9.4 L22.5 12 L14.6 14.6 L12 22.5 L9.4 14.6 L1.5 12 L9.4 9.4 Z" fill="var(--text)"></path></svg></span></span></span><div class="min-w-0 flex-1"><div class="text-[12.5px] font-bold tracking-[0.12em]">CONDUCTOR</div><div class="truncate font-mono text-[9.5px] uppercase tracking-wide text-os-dim">seeing: <!-- -->…</div></div><button aria-label="Close Conductor" class="shrink-0 rounded-sm-t p-1 text-os-dim transition-colors hover:text-os-text"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-4 w-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header><div class="flex-1 space-y-2 overflow-y-auto px-4 py-3"><p class="pt-6 text-center font-mono text-[10.5px] leading-relaxed text-os-dim">Ask about this screen — the Conductor sees what you see<br>and routes to the best-fit agent (@agent-id to force one).</p></div><div class="flex gap-1.5 border-t border-os-border p-3"><input placeholder="Ask about this screen…" class="min-w-0 flex-1 rounded-full border border-os-border bg-os-bg px-3 py-1.5 text-xs text-os-text placeholder:text-os-dim focus:border-os-border-strong focus:outline-none" value=""><button disabled="" aria-label="Send" class="flex shrink-0 items-center rounded-full border border-os-border-strong bg-os-surface2 px-3 py-1.5 text-os-text transition-opacity hover:border-os-dim disabled:opacity-40"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send h-3 w-3"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></button></div></aside><div id="dnote" role="status" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;background:#fff;color:#15172B;font:600 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.45);max-width:calc(100vw - 32px)"></div>
+<script>(function(){var n=document.getElementById('dnote'),t;window.demoNote=function(m){n.textContent=m;n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},3200)}})()</script><script>document.addEventListener('click',function(e){var x=e.target.closest('[data-off],button,select,summary,[role=button]');if(!x||x.tagName==='SUMMARY')return;e.preventDefault();demoNote('That part needs the full app. The menu works here.')},true);document.addEventListener('submit',function(e){e.preventDefault()})</script><style>@font-face{font-family:JetBrains Mono;src:url(../../fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800}:root{--font-mono:"JetBrains Mono"}body,html{overflow:auto!important}</style></body></html>

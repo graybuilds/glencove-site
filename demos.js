@@ -3,13 +3,22 @@
   var box = document.getElementById('demo'), stage = box.querySelector('.stage'), title = box.querySelector('h2'), stop = null, opener = null;
   function close() { box.close(); }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-demo]');
+    var b = e.target.closest('[data-demo],[data-src]');
     if (!b) return;
     opener = b;
     title.textContent = b.getAttribute('data-name');
     stage.innerHTML = '<p class="load">Loading the demo…</p>';
     box.showModal();
     document.documentElement.classList.add('locked');
+    var src = b.getAttribute('data-src');
+    if (src) {
+      var f = document.createElement('iframe');
+      f.title = b.getAttribute('data-name') + ' demo';
+      f.src = src;
+      f.onload = function () { var l = stage.querySelector('.load'); if (l) l.remove(); };
+      stage.appendChild(f);
+      return;
+    }
     import('./demos/' + b.getAttribute('data-demo') + '.js').then(function (m) {
       if (!box.open) return;
       stage.innerHTML = '';
