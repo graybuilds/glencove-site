@@ -18,7 +18,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var m;try{m=localStorage.getItem('gc-mode')}catch(e){}var q=/[?&]mode=(\w+)/.exec(location.search);if(q)m=q[1];document.documentElement.setAttribute('data-mode',/^(paper|night|glass|matrix)$/.test(m)?m:'color')})()</script>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="top">
 <header class="bar"><div class="w">
@@ -48,8 +48,10 @@
 </div></section>
 
 <section class="work sec" id="work"><div class="w">
-<div class="intro"><h2 class="big">I made everything you see from Cape &amp; Coast Painting</h2>
-<p class="sub">I built this Wilmington painter’s brand from the ground up: the logo, the colors, the type and the website. I also handle its Google Business Profile, and I set up and manage its Google Ads.</p></div>
+<div class="opener"><h2 class="big">What I built this year</h2>
+<p>Eleven projects across brand, product, design and marketing. Live means you can use it today. Demo means you can try it with sample data. Working build means it runs but hasn’t launched.</p></div>
+<div class="intro"><div><span class="st live">Live</span><h2 class="big">I made everything you see from Cape &amp; Coast Painting</h2></div>
+<dl class="facts"><div><dt>Problem</dt><dd>A local painter needed a name and a site that homeowners would trust.</dd></div><div><dt>Built</dt><dd>The whole brand from scratch: logos, colors, type and website, plus its Google Business Profile.</dd></div><div><dt>My role</dt><dd>Brand, design, website and Google Ads setup.</dd></div></dl></div>
 <div class="kit">
 <figure class="k-site"><img src="cc/website.jpg" width="1389" height="766" alt="Cape and Coast Painting website, with a white coastal house and the headline Premium painting services for the coast"></figure>
 <figure class="k-logo"><img src="cc/logo.png" width="680" height="460" alt="Cape and Coast Painting logo: a drawbridge over water inside a six-sided badge"></figure>
@@ -61,13 +63,35 @@
 </div>
 <div class="kitline"><span style="line-height:44px">Website, logo, phone version, colors, type, ad and icon.</span><a href="https://capeandcoastpainting.com">Visit capeandcoastpainting.com</a></div>
 
-<div class="pair">
-<article><div class="shot m"><img src="merit-home.jpg" width="1389" height="868" loading="lazy" alt="Merit home page, with the headline Bring your idea. Leave with a working v1."></div>
-<h2>Merit</h2><p>Grades a startup idea across seven dimensions in about 90 seconds, scored against the founder’s own skills, budget and hours. I designed it, run it, and made the launch videos.</p><a href="https://merit.fyi">Grade an idea at merit.fyi</a></article>
-<article><div class="shot c"><img src="clusi-dashboard.jpg" width="1389" height="868" loading="lazy" alt="Clusi Control dashboard with sample data, showing pipeline value, revenue and new leads to qualify"></div>
-<h2>Clusi Control</h2><p>One place for a home-service company to run leads, estimates, pipeline and financials. It’s in development, and the demo runs on sample data so you can click around.</p><a href="https://clusi-control-demo.vercel.app">Open the demo</a></article>
-</div>
+<article class="feat"><div class="shot m"><img src="merit-home.jpg" width="1389" height="868" loading="lazy" alt="Merit home page, with the headline Bring your idea. Leave with a working v1."></div><div><span class="st live">Live</span><h2>Merit.fyi</h2><dl class="facts"><div><dt>Problem</dt><dd>Founders have no honest way to tell which idea deserves their time.</dd></div><div><dt>Built</dt><dd>A grader that scores a startup idea on seven weighted dimensions, with a paid Deep Dive report for the ones worth a closer look.</dd></div><div><dt>My role</dt><dd>Idea, product, design and launch videos. AI wrote the code.</dd></div></dl><div class="go"><a class="btn" href="https://merit.fyi">Grade an idea</a></div></div></article>
+<article class="feat flip"><div class="shot c"><img src="clusi-dashboard.jpg" width="1389" height="868" loading="lazy" alt="Clusi Control dashboard with sample data, showing pipeline value, revenue and new leads to qualify"></div><div><span class="st demo">Demo</span><h2>Clusi Control</h2><dl class="facts"><div><dt>Problem</dt><dd>Home-service owners lose jobs to scattered leads and slow follow-up.</dd></div><div><dt>Built</dt><dd>One command center for leads, estimates, pipeline and financials.</dd></div><div><dt>My role</dt><dd>Product, design and direction. AI wrote the code.</dd></div></dl><div class="go"><a class="btn" href="https://clusi-control-demo.vercel.app">Open the demo</a></div></div></article>
+<article class="feat"><div class="shot b"><button type="button" class="peek" data-demo="ballpark" data-name="Ballpark" aria-label="Open the Ballpark demo"><img src="work/ballpark.jpg" width="1040" height="700" loading="lazy" alt="Ballpark widget showing a price range, next to the text message a contractor would get"></button></div><div><span class="st demo">Demo</span><h2>Ballpark</h2><dl class="facts"><div><dt>Problem</dt><dd>Homeowners want a number. Most contractor sites give them a form.</dd></div><div><dt>Built</dt><dd>An estimate widget that turns three quick questions into a price range and a lead. Photo reading and live texts come next.</dd></div><div><dt>My role</dt><dd>Idea, product, design and pricing. AI wrote the code.</dd></div></dl><div class="go"><button type="button" class="btn" data-demo="ballpark" data-name="Ballpark">Try the demo</button><p class="cap">Interactive demo, sample data</p></div></div></article>
+<article class="feat flip"><div class="shot t"><pre class="term"><s>$</s> <b>anchor screen samples/kill-infra.txt</b>
+
+company  Northwind Robotics
+role     Machine Learning Platform Engineer
+
+ <i>KILLED</i>  deterministic checks, no model call
+
+  <i>✗</i> infra-stack  Kubernetes appears as a stated requirement.
+      <s>"- Production experience running Kubernetes at scale is required"</s>
+
+  <i>✗</i> infra-stack  Terraform appears as a stated requirement.
+      <s>"- Maintain Terraform modules for all cluster infrastructure"</s>
+
+  7 rule(s) fired. Cost: $0.00.</pre></div><div><span class="st build">Working build</span><h2>Anchor</h2><dl class="facts"><div><dt>Problem</dt><dd>AI résumé tools make things up, and you’re the one who has to defend it.</dd></div><div><dt>Built</dt><dd>A command-line tool that screens job postings, then tailors a résumé using only facts it can trace back to your real history.</dd></div><div><dt>My role</dt><dd>Product, rules and direction. AI wrote the code.</dd></div></dl><div class="go"><p class="cap">Real output on a made-up job posting, shortened.</p></div></div></article>
+
 </div></section>
+
+<section class="more sec" id="more"><div class="w"><h2 class="big">More work</h2><ul class="grid">
+<li><div class="cover" aria-hidden="true">OpsBrain</div><header><h3>OpsBrain</h3><span class="st build">Working build</span></header><dl class="facts"><div><dt>Problem</dt><dd>Owners run the business out of eight tabs and their memory.</dd></div><div><dt>Built</dt><dd>One screen for messages, clients, money and tasks. Built on Bennett Spooner’s open-source FounderOS-DEMO.</dd></div><div><dt>My role</dt><dd>Redesign, rebrand and a rebuilt knowledge layer.</dd></div></dl></li>
+<li><img src="work/vouch.jpg" width="1100" height="688" loading="lazy" alt="Vouch dashboard with a fictional painting company, showing review requests ramping up by day"><header><h3>Vouch</h3><span class="st build">Working build</span></header><dl class="facts"><div><dt>Problem</dt><dd>Painters finish good jobs and forget to ask for the review.</dd></div><div><dt>Built</dt><dd>A dashboard that asks each past customer once, at a pace meant to stay clear of spam filters.</dd></div><div><dt>My role</dt><dd>Product, design and direction.</dd></div></dl></li>
+<li><img src="work/callback.jpg" width="1100" height="688" loading="lazy" alt="Callback home page, with boxes for a résumé and a job posting"><header><h3>Callback</h3><span class="st build">Working build</span></header><dl class="facts"><div><dt>Problem</dt><dd>Résumé checkers grade you in a vacuum, not against the job.</dd></div><div><dt>Built</dt><dd>A grader that scores one résumé against one job posting and says what’s missing.</dd></div><div><dt>My role</dt><dd>Product, design and direction.</dd></div></dl></li>
+<li><img src="work/greencheck.jpg" width="1100" height="688" loading="lazy" alt="GreenCheck report grading a sample app F, with four critical findings"><header><h3>GreenCheck</h3><span class="st build">Working build</span></header><dl class="facts"><div><dt>Problem</dt><dd>AI-built apps ship with security holes their founders can’t see.</dd></div><div><dt>Built</dt><dd>An audit engine with 14 checks. Each fix comes as a prompt to paste back into your AI tool.</dd></div><div><dt>My role</dt><dd>Product, design and direction.</dd></div></dl></li>
+<li><img src="work/carsort.jpg" width="1100" height="688" loading="lazy" alt="CarSort with sample cars, priority sliders and financing"><header><h3>CarSort</h3><span class="st build">Working build</span></header><dl class="facts"><div><dt>Problem</dt><dd>Comparing used cars means juggling a dozen tabs.</dd></div><div><dt>Built</dt><dd>Paste in listings and get one ranked table, scored on what matters to you, with monthly payments.</dd></div><div><dt>My role</dt><dd>Product, design and direction.</dd></div></dl></li>
+<li><img src="work/weekendstartup.jpg" width="1100" height="688" loading="lazy" alt="Weekend Startup landing page, with the headline One problem. One weekend. Live by Monday."><header><h3>WeekendStartup.ai</h3><span class="st build">Working build</span></header><dl class="facts"><div><dt>Problem</dt><dd>Most help for small businesses ends in a PDF and an invoice.</dd></div><div><dt>Built</dt><dd>A landing page for the company I co-founded with Steven, which fixes one problem in one weekend.</dd></div><div><dt>My role</dt><dd>Co-founder. Brand, copy and page design.</dd></div></dl></li>
+
+</ul></div></section>
 
 <section class="serv sec" id="services"><div class="w"><h2 class="big">What I can do for you</h2><ul>
 <li><h3>Brand and website</h3><p>Logo, look, copy and a site that’s live on your own domain, plus social templates that match.</p></li>
@@ -95,6 +119,8 @@
 <footer class="foot"><span>© 2026 The Glencove Group, Charlotte, NC</span><div><a href="https://www.linkedin.com/in/grayhardee">LinkedIn</a><a href="https://github.com/graybuilds">GitHub</a></div></footer>
 </div></section>
 </main>
+<dialog id="demo" aria-labelledby="demo-t"><div class="top"><h2 id="demo-t"></h2><p>Interactive demo, sample data</p><button type="button" class="x">Close</button></div><div class="stage"></div></dialog>
 <script src="modes.js"></script>
+<script src="demos.js"></script>
 </body>
 </html>
