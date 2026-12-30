@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gray Hardee, The Glencove Group</title>
 <meta name="description" content="I help small businesses get found, then build what they run on. Brands, websites, campaigns and AI tools from Gray Hardee in Charlotte, NC.">
-<meta name="theme-color" content="#101012">
+<meta name="theme-color" content="#FFC93C">
 <link rel="canonical" href="https://www.theglencovegroup.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.theglencovegroup.com/">
@@ -16,129 +16,85 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:#101012}
-a{color:#0A84FF;text-underline-offset:4px}
-a:hover{color:#5AADFF}
-a:focus-visible{outline:2px solid #0A84FF;outline-offset:4px;border-radius:4px}
-h1,h2,h3{text-wrap:balance}
-p{text-wrap:pretty}
-</style>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var m;try{m=localStorage.getItem('gc-mode')}catch(e){}var q=/[?&]mode=(\w+)/.exec(location.search);if(q)m=q[1];document.documentElement.setAttribute('data-mode',/^(paper|night|glass|matrix)$/.test(m)?m:'color')})()</script>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div id="top" style="background: #101012; color: #F5F5F7; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px)">
-
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 20px 0">
-<a href="#top" style="color: #F5F5F7; text-decoration: none; font-weight: 600; font-size: 17px; line-height: 44px">The Glencove Group</a>
-<nav aria-label="Main" style="display: flex; gap: 28px; font-size: 15px">
-<a href="#work" style="color: #B4B4BC; text-decoration: none; line-height: 44px">Work</a>
-<a href="#services" style="color: #B4B4BC; text-decoration: none; line-height: 44px">Services</a>
-<a href="#about" style="color: #B4B4BC; text-decoration: none; line-height: 44px">About</a>
-<a href="#contact" style="color: #B4B4BC; text-decoration: none; line-height: 44px">Contact</a>
-</nav>
-</header>
-
-<section style="padding: clamp(56px, 9vw, 128px) 0 clamp(56px, 7vw, 96px)">
-<h1 style="margin: 0; max-width: 1080px; font-size: clamp(42px, 7.2vw, 96px); line-height: 1; letter-spacing: -0.04em; font-weight: 600">I help small businesses get found, then build what they run on.</h1>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px; margin-top: clamp(32px, 4vw, 56px)">
-<p style="margin: 0; flex: 1 1 320px; max-width: 580px; font-size: 20px; line-height: 1.5; color: #B4B4BC">I’m Gray Hardee, a digital marketing and growth strategist in Charlotte. I make brands, websites and campaigns, and I use AI to build the tools behind them.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="mailto:gray@theglencovegroup.com" style="background: #F5F5F7; color: #101012; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 12px">Email me</a>
-<a href="#work" style="background: #26262C; color: #F5F5F7; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 12px">See the work</a>
-</div>
-</div>
-</section>
-
+<body id="top">
+<header class="bar"><div class="w">
+<a class="brand" href="#top">The Glencove Group</a>
+<nav aria-label="Main" style="gap:28px" class="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="look"><button type="button" id="look" aria-expanded="false" aria-controls="menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 1.5a7.5 7.5 0 010 15z" fill="currentColor"/></svg>Mode</button>
+<div class="menu" id="menu" role="group" aria-label="Site mode" hidden>
+<button type="button" class="chip" data-set="color" aria-pressed="false"><span>Color</span><svg class="on" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg></button>
+<button type="button" class="chip" data-set="paper" aria-pressed="false"><span>Paper</span><svg class="on" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg></button>
+<button type="button" class="chip" data-set="night" aria-pressed="false"><span>Night</span><svg class="on" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg></button>
+<button type="button" class="chip" data-set="glass" aria-pressed="false"><span>Glass</span><svg class="on" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg></button>
+<button type="button" class="chip" data-set="matrix" aria-pressed="false"><span>Matrix</span><svg class="on" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg></button>
+</div></div>
+</div></header>
 <main>
-<section id="work" aria-label="Work" style="display: flex; flex-direction: column; gap: clamp(64px, 8vw, 112px)">
+<section class="hero"><canvas id="rain" aria-hidden="true"></canvas><div class="w">
+<h1>I help small businesses get found, then build what they run on.</h1>
+<div class="lead"><p>I’m Gray Hardee, a digital marketing and growth strategist in Charlotte. I make brands, websites and campaigns, and I use AI to build the tools behind them.</p>
+<div class="btns"><a class="btn" href="mailto:gray@theglencovegroup.com">Email me</a><a class="btn two" href="#work">See the work</a></div></div>
+<div class="pick"><p id="pk">Same site, five designs. Pick one.</p><div class="chips" role="group" aria-labelledby="pk">
+<button type="button" class="chip" data-set="color" aria-pressed="false"><span class="aa" aria-hidden="true">Aa</span><span class="nm">Color</span></button>
+<button type="button" class="chip" data-set="paper" aria-pressed="false"><span class="aa" aria-hidden="true">Aa</span><span class="nm">Paper</span></button>
+<button type="button" class="chip" data-set="night" aria-pressed="false"><span class="aa" aria-hidden="true">Aa</span><span class="nm">Night</span></button>
+<button type="button" class="chip" data-set="glass" aria-pressed="false"><span class="aa" aria-hidden="true">Aa</span><span class="nm">Glass</span></button>
+<button type="button" class="chip" data-set="matrix" aria-pressed="false"><span class="aa" aria-hidden="true">Aa</span><span class="nm">Matrix</span></button>
+</div></div>
+</div></section>
 
-<article>
-<div style="background: #17545A; border-radius: 20px; padding: clamp(20px, 6vw, 80px) clamp(20px, 6vw, 80px) 0; overflow: hidden">
-<img src="cape-and-coast.jpg" width="1389" height="868" alt="Cape and Coast Painting home page, with a white coastal house and the headline Premium painting services for the coast" style="display: block; width: 100%; height: auto; aspect-ratio: 1389 / 768; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0">
+<section class="work sec" id="work"><div class="w">
+<div class="intro"><h2 class="big">I made everything you see from Cape &amp; Coast Painting</h2>
+<p class="sub">I built this Wilmington painter’s brand from the ground up: the logo, the colors, the type and the website. I also handle its Google Business Profile, and I set up and manage its Google Ads.</p></div>
+<div class="kit">
+<figure class="k-site"><img src="cc/website.jpg" width="1389" height="766" alt="Cape and Coast Painting website, with a white coastal house and the headline Premium painting services for the coast"></figure>
+<figure class="k-logo"><img src="cc/logo.png" width="680" height="460" alt="Cape and Coast Painting logo: a drawbridge over water inside a six-sided badge"></figure>
+<figure class="k-phone"><img src="cc/phone.jpg" width="390" height="844" loading="lazy" alt="The same website on a phone"></figure>
+<figure class="k-pal" role="img" aria-label="Brand colors, from deep teal to sand"><span style="background:#225864">#225864</span><span style="background:#13676F">#13676F</span><span style="background:#AFDFE0">#AFDFE0</span><span style="background:#CEEFF1">#CEEFF1</span><span style="background:#F5F2EB">#F5F2EB</span></figure>
+<figure class="k-type"><b aria-hidden="true">Aa</b><span>Marcellus, for headlines</span></figure>
+<figure class="k-ad"><img src="cc/ad.jpg" width="1200" height="628" loading="lazy" alt="Google ad for Cape and Coast Painting, with the logo and a Free Estimates button"></figure>
+<figure class="k-icon"><img src="cc/icon.png" width="180" height="180" loading="lazy" alt="Cape and Coast app icon, two Cs joined by a wave"></figure>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; margin-top: 32px">
-<h2 style="margin: 0; flex: 1 1 300px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Cape &amp; Coast Painting</h2>
-<div style="flex: 1.4 1 320px">
-<p style="margin: 0; color: #B4B4BC; font-size: 18px">A house painter in Wilmington, NC. I built the site, moved the domain and hosting, and got the Google Business Profile verified so local homeowners can find him.</p>
-<a href="https://capeandcoastpainting.com" style="display: inline-block; margin-top: 12px; line-height: 44px; font-weight: 500">Visit capeandcoastpainting.com</a>
-</div>
-</div>
-</article>
+<div class="kitline"><span style="line-height:44px">Website, logo, phone version, colors, type, ad and icon.</span><a href="https://capeandcoastpainting.com">Visit capeandcoastpainting.com</a></div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(64px, 6vw, 80px) 32px">
-<article>
-<div style="background: #7A5A1C; border-radius: 20px; padding: clamp(20px, 3.4vw, 48px) 0 0 clamp(20px, 3.4vw, 48px); overflow: hidden">
-<img src="merit-home.jpg" width="1389" height="868" loading="lazy" alt="Merit home page, with the headline Bring your idea. Leave with a working v1." style="display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 42% top; border-radius: 10px 0 0 0">
+<div class="pair">
+<article><div class="shot m"><img src="merit-home.jpg" width="1389" height="868" loading="lazy" alt="Merit home page, with the headline Bring your idea. Leave with a working v1."></div>
+<h2>Merit</h2><p>Grades a startup idea across seven dimensions in about 90 seconds, scored against the founder’s own skills, budget and hours. I designed it, run it, and made the launch videos.</p><a href="https://merit.fyi">Grade an idea at merit.fyi</a></article>
+<article><div class="shot c"><img src="clusi-dashboard.jpg" width="1389" height="868" loading="lazy" alt="Clusi Control dashboard with sample data, showing pipeline value, revenue and new leads to qualify"></div>
+<h2>Clusi Control</h2><p>One place for a home-service company to run leads, estimates, pipeline and financials. It’s in development, and the demo runs on sample data so you can click around.</p><a href="https://clusi-control-demo.vercel.app">Open the demo</a></article>
 </div>
-<h2 style="margin: 28px 0 0; font-size: clamp(28px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Merit</h2>
-<p style="margin: 12px 0 0; color: #B4B4BC">Grades a startup idea across seven dimensions in about 90 seconds, scored against the founder’s own skills, budget and hours. I designed it, run it, and made the launch videos.</p>
-<a href="https://merit.fyi" style="display: inline-block; margin-top: 8px; line-height: 44px; font-weight: 500">Grade an idea at merit.fyi</a>
-</article>
-<article>
-<div style="background: #163F6B; border-radius: 20px; padding: clamp(20px, 3.4vw, 48px) 0 0 clamp(20px, 3.4vw, 48px); overflow: hidden">
-<img src="clusi-dashboard.jpg" width="1389" height="868" loading="lazy" alt="Clusi Control dashboard with sample data, showing pipeline value, revenue and new leads to qualify" style="display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: left top; border-radius: 10px 0 0 0">
-</div>
-<h2 style="margin: 28px 0 0; font-size: clamp(28px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Clusi Control</h2>
-<p style="margin: 12px 0 0; color: #B4B4BC">One place for a home-service company to run leads, estimates, pipeline and financials. It’s in development, and the demo runs on sample data so you can click around.</p>
-<a href="https://clusi-control-demo.vercel.app" style="display: inline-block; margin-top: 8px; line-height: 44px; font-weight: 500">Open the demo</a>
-</article>
-</div>
-</section>
+</div></section>
 
-<section id="services" style="padding-top: clamp(96px, 12vw, 176px)">
-<h2 style="margin: 0 0 clamp(32px, 4vw, 56px); font-size: clamp(34px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600">What I can do for you</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px">
-<div><h3 style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 600">Brand and website</h3><p style="margin: 8px 0 0; color: #B4B4BC; max-width: 500px">Logo, look, copy and a site that’s live on your own domain, plus social templates that match.</p></div>
-<div><h3 style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 600">Getting found</h3><p style="margin: 8px 0 0; color: #B4B4BC; max-width: 500px">Google Business Profile, AI search, and Google Ads from setup through reporting, with GA4 in place so you can see what’s bringing people in.</p></div>
-<div><h3 style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 600">Email and follow-up</h3><p style="margin: 8px 0 0; color: #B4B4BC; max-width: 500px">HubSpot emails and lead follow-up that go out on their own, so nobody who asked for a quote gets forgotten.</p></div>
-<div><h3 style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 600">Tools and automation</h3><p style="margin: 8px 0 0; color: #B4B4BC; max-width: 500px">Custom software for the job your team keeps doing by hand. I design it and make the calls, and AI writes the code.</p></div>
-</div>
-</section>
+<section class="serv sec" id="services"><div class="w"><h2 class="big">What I can do for you</h2><ul>
+<li><h3>Brand and website</h3><p>Logo, look, copy and a site that’s live on your own domain, plus social templates that match.</p></li>
+<li><h3>Getting found</h3><p>Google Business Profile, AI search, and Google Ads from setup through reporting, with GA4 in place so you can see what’s bringing people in.</p></li>
+<li><h3>Email and follow-up</h3><p>HubSpot emails and lead follow-up that go out on their own, so nobody who asked for a quote gets forgotten.</p></li>
+<li><h3>Tools and automation</h3><p>Custom software for the job your team keeps doing by hand. I design it and make the calls, and AI writes the code.</p></li>
+</ul></div></section>
 
-<section id="about" style="padding-top: clamp(96px, 12vw, 176px); display: flex; flex-wrap: wrap; gap: 56px 80px">
-<div style="flex: 1 1 340px">
-<h2 style="margin: 0; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600">I learned business by working in a few of them</h2>
-<p style="margin: 28px 0 0; color: #B4B4BC; font-size: 18px">I studied advertising and sound design at SCAD, then wrote mortgages, helped run a retail store and marketed small companies along the way. So when an owner tells me what’s going wrong, I’ve usually stood somewhere close to it.</p>
-<p style="margin: 20px 0 0; color: #B4B4BC; font-size: 18px">I’m open to marketing and growth roles, in Charlotte or remote.</p>
-<a href="Gray-Hardee-Resume.pdf" style="display: inline-block; margin-top: 16px; line-height: 44px; font-weight: 500">Download my résumé</a>
-</div>
-<div style="flex: 1.15 1 380px">
-<ul style="list-style: none; margin: 0; padding: 0">
-<li style="padding: 0 0 22px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">The Glencove Group</h3><span style="color: #9A9AA3; font-variant-numeric: tabular-nums">2019 to now</span></div><p style="margin: 2px 0 0; color: #B4B4BC">Digital marketing and growth consultant</p></li>
-<li style="padding: 22px 0; border-top: 1px solid #2C2C33"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Tecovas</h3><span style="color: #9A9AA3; font-variant-numeric: tabular-nums">2023 to 2025</span></div><p style="margin: 2px 0 0; color: #B4B4BC">Assistant manager. Led and coached the store team toward sales targets, and helped put on about 13 in-store events a year.</p></li>
-<li style="padding: 22px 0; border-top: 1px solid #2C2C33"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">TowneBank Mortgage</h3><span style="color: #9A9AA3; font-variant-numeric: tabular-nums">2020 to 2023</span></div><p style="margin: 2px 0 0; color: #B4B4BC">Mortgage loan officer on a three-person team ranked in the top 1% nationally for production.</p></li>
-<li style="padding: 22px 0; border-top: 1px solid #2C2C33"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Hardee Realty Corporation</h3><span style="color: #9A9AA3; font-variant-numeric: tabular-nums">2019 to 2020</span></div><p style="margin: 2px 0 0; color: #B4B4BC">Listing copy, photo coordination, social posts and lead follow-up.</p></li>
-<li style="padding: 22px 0; border-top: 1px solid #2C2C33"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Zakhor Dental Group</h3><span style="color: #9A9AA3; font-variant-numeric: tabular-nums">2018 to 2019</span></div><p style="margin: 2px 0 0; color: #B4B4BC">Branding, website content, Google Business Profile and reviews.</p></li>
+<section class="about sec" id="about"><div class="w"><div class="cols"><div class="l"><h2 class="big">I learned business by working in a few of them</h2>
+<p>I studied advertising and sound design at SCAD, then wrote mortgages, helped run a retail store and marketed small companies along the way. So when an owner tells me what’s going wrong, I’ve usually stood somewhere close to it.</p>
+<p>I’m open to marketing and growth roles, in Charlotte or remote.</p>
+<a href="Gray-Hardee-Resume.pdf">Download my résumé</a></div>
+<div class="rr"><ul class="jobs">
+<li><div><h3>The Glencove Group</h3><span>2019 to now</span></div><p>Digital marketing and growth consultant</p></li>
+<li><div><h3>Tecovas</h3><span>2023 to 2025</span></div><p>Assistant manager. Led and coached the store team toward sales targets, and helped put on about 13 in-store events a year.</p></li>
+<li><div><h3>TowneBank Mortgage</h3><span>2020 to 2023</span></div><p>Mortgage loan officer on a three-person team ranked in the top 1% nationally for production.</p></li>
+<li><div><h3>Hardee Realty Corporation</h3><span>2019 to 2020</span></div><p>Listing copy, photo coordination, social posts and lead follow-up.</p></li>
+<li><div><h3>Zakhor Dental Group</h3><span>2018 to 2019</span></div><p>Branding, website content, Google Business Profile and reviews.</p></li>
 </ul>
-<div style="background: #1B1B1F; border-radius: 16px; padding: 24px 28px; margin-top: 12px">
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Certifications</h3>
-<p style="margin: 6px 0 0; color: #B4B4BC">Google Ads Search, Google Analytics and HubSpot Email Marketing. Certificate in Applied Business Science (Digital Marketing), University of Virginia SCPS.</p>
-</div>
-</div>
-</section>
+<div class="panel"><h3>Certifications</h3><p>Google Ads Search, Google Analytics and HubSpot Email Marketing. Certificate in Applied Business Science (Digital Marketing), University of Virginia SCPS.</p></div></div></div></div></section>
 
-<section id="contact" style="padding: clamp(112px, 14vw, 208px) 0 clamp(72px, 9vw, 128px)">
-<h2 style="margin: 0; max-width: 900px; font-size: clamp(42px, 7.2vw, 96px); line-height: 1; letter-spacing: -0.04em; font-weight: 600">Tell me what’s not working.</h2>
-<p style="margin: 28px 0 0; max-width: 520px; font-size: 20px; line-height: 1.5; color: #B4B4BC">I read every email myself and usually write back within a day or two.</p>
-<a href="mailto:gray@theglencovegroup.com" style="display: inline-block; margin-top: 28px; font-size: clamp(19px, 2.6vw, 32px); line-height: 1.5; letter-spacing: -0.02em; font-weight: 500">gray@theglencovegroup.com</a>
-</section>
+<section class="cont sec" id="contact"><div class="w"><h2>Tell me what’s not working.</h2>
+<p>I read every email myself and usually write back within a day or two.</p>
+<a class="mail" href="mailto:gray@theglencovegroup.com">gray@theglencovegroup.com</a>
+<footer class="foot"><span>© 2026 The Glencove Group, Charlotte, NC</span><div><a href="https://www.linkedin.com/in/grayhardee">LinkedIn</a><a href="https://github.com/graybuilds">GitHub</a></div></footer>
+</div></section>
 </main>
-
-<footer style="border-top: 1px solid #2C2C33; padding: 20px 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; font-size: 15px; color: #9A9AA3">
-<span>© 2026 The Glencove Group, Charlotte, NC</span>
-<div style="display: flex; gap: 28px">
-<a href="https://www.linkedin.com/in/grayhardee" style="color: #B4B4BC; text-decoration: none; line-height: 44px">LinkedIn</a>
-<a href="https://github.com/graybuilds" style="color: #B4B4BC; text-decoration: none; line-height: 44px">GitHub</a>
-</div>
-</footer>
-
-</div>
-</div>
+<script src="modes.js"></script>
 </body>
 </html>
