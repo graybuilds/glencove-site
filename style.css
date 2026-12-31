@@ -279,6 +279,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   .jobs div{flex-direction:column}
   .kitline span{line-height:1.5!important}
 }
+@media(max-width:400px){
+  .bar .w{gap:12px;padding-inline:16px}.brand{font-size:15px!important}.look>button{padding:0 12px}
+  .yw .sv li,.yw .sv li+li{padding-inline:10px;font-size:14px}.yw[data-look=poster] .sv li{font-size:19px}.yw[data-look=breeze] .sv{gap:8px;padding-inline:14px}
+}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -453,7 +457,7 @@ button.bb,button.btn{cursor:pointer}
 /* Their homepage, full screen */
 #yours{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;margin:0;background:#15172B;color:#fff}
 #yours[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.yw{overflow:auto;background:var(--g);color:var(--k);font:400 18px/1.5 var(--yt);display:grid;grid-template-rows:auto minmax(min-content,1fr) auto}
+.yw{overflow:auto;background:var(--g);color:var(--k);font:400 18px/1.5 var(--yt);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto}
 .yw.in>*{animation:yin .25s ease-out backwards}
 @keyframes yin{from{opacity:0;transform:translateY(8px)}}
 .yw header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(16px,2vw,28px) clamp(20px,4.5vw,72px)}

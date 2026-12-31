@@ -53,7 +53,7 @@
     page.querySelector('.art').innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true">' + t.a + '</svg>';
     page.classList.remove('in'); void page.offsetWidth; page.classList.add('in');
     page.scrollTop = 0;
-    fit(page.querySelector('.nm'), innerWidth < 700 ? 26 : 34, 14);
+    fit(page.querySelector('.nm'), innerWidth < 700 ? 26 : 34, 11);
     $('yn').textContent = k[1];
     box.querySelectorAll('.dots button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === at); });
     $('ywant').href = 'mailto:gray@theglencovegroup.com?subject=' + encodeURIComponent('A site for ' + n) + '&body=' +
@@ -83,7 +83,7 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
   });
   box.addEventListener('close', function () { document.documentElement.classList.remove('locked'); if (opener) opener.focus({ preventScroll: true }); });
-  addEventListener('resize', function () { if (box.open) fit(page.querySelector('.nm'), innerWidth < 700 ? 26 : 34, 14); signs(); });
+  addEventListener('resize', function () { if (box.open) fit(page.querySelector('.nm'), innerWidth < 700 ? 26 : 34, 11); signs(); });
   signs();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(signs);
 
