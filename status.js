@@ -4,7 +4,7 @@
   function check(el) {
     var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
     fetch(el.getAttribute('data-check'), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl && ctl.signal }).then(function () {
-      clearTimeout(t); (window.sitesUp = window.sitesUp || {})[el.closest('.world').id.slice(2)] = true; el.classList.add('up'); el.querySelector('span').textContent = 'Live, checked just now';
+      clearTimeout(t); el.classList.add('up'); el.querySelector('span').textContent = 'Live, checked just now';
     }).catch(function () { clearTimeout(t); });
   }
   var lives = [].slice.call(document.querySelectorAll('.st[data-check]'));
